@@ -1,1 +1,38 @@
 # top_vino_client
+
+Phone-first Vite single-page app for Top Vino learners. It is built and deployed independently of the API ([top_vino_backend](https://github.com/Pilks-pixel/top_vino_backend)). Plans live in [docs/](./docs).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server. |
+| `npm run build` | Typecheck and build the static app into `dist/`. |
+| `npm test` | Run the tests (Vitest, jsdom). |
+| `npm run check-types` | Typecheck only. |
+| `npm run generate` | Regenerate `src/api/generated` from `backend.openapi.json`. |
+| `npm run check:generated` | CI check: fails if the committed generated code is stale. |
+
+Requires Node 22 or later. TypeScript is on 6.x because the pinned Hey API generator needs the JavaScript compiler API, which TypeScript 7 does not provide.
+
+## API contract
+
+[backend.openapi.json](./backend.openapi.json) is a saved snapshot of the backend's `/openapi.json`. [openapi-ts.config.ts](./openapi-ts.config.ts) feeds it to a pinned [Hey API](https://heyapi.dev) generator, which writes transport types, SDK operations, TanStack Query options and keys, and Zod schemas to `src/api/generated`. Builds never fetch a live API, and the generated code is committed and never edited by hand.
+
+SDK operations validate responses with the generated Zod schemas. A response that breaks the contract throws at the SDK boundary, so it never reaches a screen or the Query cache.
+
+To pick up a backend change:
+
+1. Replace `backend.openapi.json` with the backend's current `/openapi.json`.
+2. Run `npm run generate` and commit the snapshot and generated code together.
+
+CI runs `npm run check:generated`, which regenerates from the snapshot and fails if anything differs.
+
+The generated client calls the API under `/api`. The hosting rewrite that serves it is configured separately.
+
+## Structure
+
+- `src/app/`: the app boundary. Router, route table, `QueryClient` and providers.
+- `src/features/<feature>/`: one folder per feature, with its screens and tests together. Features call the API only through feature-owned services built on the generated query options, never from rendering components.
+- `src/api/generated/`: generated transport. Features and screens do not import it directly.
+- Shared UI belongs in a shared folder only once a second feature needs it.
