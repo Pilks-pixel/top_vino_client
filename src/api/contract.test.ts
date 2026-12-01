@@ -79,4 +79,36 @@ describe("API contract boundary", () => {
 
     expect(queryClient.getQueryData(options.queryKey)).toBeUndefined();
   });
+
+  it.each([
+    [
+      "an HTML page (SPA fallback)",
+      () =>
+        new Response("<!doctype html><title>Top Vino</title>", {
+          status: 200,
+          headers: { "Content-Type": "text/html" },
+        }),
+    ],
+    [
+      "a body without a Content-Type",
+      () =>
+        new Response(
+          new TextEncoder().encode(JSON.stringify(malformedProfile)),
+        ),
+    ],
+    ["an empty 204", () => new Response(null, { status: 204 })],
+  ])("never caches %s returned as a success", async (_, response) => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => response()),
+    );
+    const queryClient = new QueryClient();
+    const options = getRequestorProfileOptions();
+
+    await expect(
+      queryClient.fetchQuery({ ...options, retry: false }),
+    ).rejects.toThrow();
+
+    expect(queryClient.getQueryData(options.queryKey)).toBeUndefined();
+  });
 });

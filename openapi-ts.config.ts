@@ -5,7 +5,11 @@ export default defineConfig({
   output: { path: "src/api/generated" },
   plugins: [
     "@hey-api/typescript",
-    { name: "@hey-api/client-fetch", baseUrl: "/api" },
+    {
+      name: "@hey-api/client-fetch",
+      baseUrl: "/api",
+      runtimeConfigPath: "./src/api/client-config",
+    },
     "zod",
     { name: "@hey-api/sdk", validator: { response: "zod" } },
     "@tanstack/react-query",

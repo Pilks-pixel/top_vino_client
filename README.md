@@ -23,7 +23,7 @@ Requires Node 22.22.1 or later (lint-staged's minimum). TypeScript is on 6.x bec
 
 [backend.openapi.json](./backend.openapi.json) is a saved snapshot of the backend's `/openapi.json`. [openapi-ts.config.ts](./openapi-ts.config.ts) feeds it to a pinned [Hey API](https://heyapi.dev) generator, which writes transport types, SDK operations, TanStack Query options and keys, and Zod schemas to `src/api/generated`. Builds never fetch a live API, and the generated code is committed and never edited by hand.
 
-SDK operations validate responses with the generated Zod schemas. A response that breaks the contract throws at the SDK boundary, so it never reaches a screen or the Query cache.
+SDK operations validate responses with the generated Zod schemas. [src/api/client-config.ts](./src/api/client-config.ts) is the client's runtime config. It parses every success body as JSON whatever its Content-Type says, and rejects empty successes such as a 204, because no operation in the contract returns one. So a response that breaks the contract throws at the SDK boundary and never reaches a screen or the Query cache. That includes the SPA's HTML page served by a missing `/api` rewrite. Error responses (4xx and 5xx) are thrown as returned, without validation. The backend's own pages (`getRoot`, `getApiReference`, `getRobotsGuidance`) need `parseAs: "text"` per call.
 
 To pick up a backend change:
 
