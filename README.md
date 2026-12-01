@@ -13,7 +13,7 @@ Phone-first Vite single-page app for Top Vino learners. It is built and deployed
 | `npm run lint` | Lint with ESLint (TypeScript and React Hooks rules). |
 | `npm run format` / `npm run format:check` | Format with Prettier, or check formatting only. |
 | `npm run generate` | Regenerate `src/api/generated` from `backend.openapi.json`. |
-| `npm run check:generated` | CI check: fails if the committed generated code is stale. |
+| `npm run check:generated` | CI check: regenerates `src/api/generated` in place and fails if it changed. |
 
 `npm install` sets up a Husky pre-commit hook, as in the backend. The hook runs `npm run check-types`, then lint-staged, which runs ESLint and Prettier on the staged files. Generated code, the OpenAPI snapshot and Markdown are not formatted.
 
@@ -31,6 +31,8 @@ To pick up a backend change:
 2. Run `npm run generate` and commit the snapshot and generated code together.
 
 CI runs `npm run check:generated`, which regenerates from the snapshot and fails if anything differs.
+
+Running it locally changes your working tree. It overwrites `src/api/generated` in place, so hand edits there are lost and extra files are deleted. After a failure, the folder already holds the fresh output, ready to review and commit.
 
 The generated client calls the API under `/api`. The hosting rewrite that serves it is configured separately.
 

@@ -10,6 +10,9 @@ import { LibraryScreen } from "../features/library/LibraryScreen";
 import { StudyScreen } from "../features/study/StudyScreen";
 import { AppShell } from "./AppShell";
 
+// shortcut: nothing reads RouterContext yet; it is here so route loaders can
+// prefetch through context.queryClient. Revisit with the first data-loading
+// feature: use it from a loader, or drop it for createRootRoute if none need it.
 export type RouterContext = { queryClient: QueryClient };
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({

@@ -13,6 +13,9 @@ export function AppShell() {
           <Link to="/library">Library</Link>
         </nav>
       </header>
+      {/* shortcut: route changes don't move focus to #main or set
+          document.title, so screen-reader users get no cue the screen
+          changed. Add both as features give screens real content. */}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
