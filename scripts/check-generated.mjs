@@ -9,8 +9,8 @@ const outputDir = "src/api/generated";
 const readTree = () =>
   new Map(
     readdirSync(outputDir, { recursive: true, withFileTypes: true })
-      .filter((entry) => entry.isFile())
-      .map((entry) => {
+      .filter(entry => entry.isFile())
+      .map(entry => {
         const path = join(entry.parentPath, entry.name);
         return [path, readFileSync(path, "utf8")];
       }),
@@ -21,12 +21,12 @@ execFileSync("npm", ["run", "generate"], { stdio: "inherit" });
 const after = readTree();
 
 const stale = [...new Set([...before.keys(), ...after.keys()])]
-  .filter((path) => before.get(path) !== after.get(path))
+  .filter(path => before.get(path) !== after.get(path))
   .sort();
 
 if (stale.length > 0) {
   console.error(
-    `\nGenerated API code is stale. Run "npm run generate" and commit:\n${stale.map((path) => `  ${path}`).join("\n")}`,
+    `\nGenerated API code is stale. Run "npm run generate" and commit:\n${stale.map(path => `  ${path}`).join("\n")}`,
   );
   process.exit(1);
 }

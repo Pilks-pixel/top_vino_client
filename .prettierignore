@@ -1,0 +1,5 @@
+src/api/generated
+backend.openapi.json
+package-lock.json
+# Prose is left as written, as in the server.
+*.md

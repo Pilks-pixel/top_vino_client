@@ -21,5 +21,7 @@ jobs:
       - name: Generated API code matches backend.openapi.json
         run: npm run check:generated
       - run: npm run check-types
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm test
       - run: npm run build

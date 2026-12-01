@@ -9,11 +9,15 @@ describe("app shell", () => {
   it("loads a route and navigates to another through a typed link", async () => {
     render(<App history={createMemoryHistory({ initialEntries: ["/"] })} />);
 
-    expect(await screen.findByRole("heading", { name: "Study" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Study" }),
+    ).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("link", { name: "Library" }));
 
-    expect(await screen.findByRole("heading", { name: "Library" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "Library" }),
+    ).toBeInTheDocument();
   });
 
   it("only accepts registered routes in links", () => {

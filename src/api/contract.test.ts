@@ -25,7 +25,12 @@ const validProfile = {
 // Violates the contract: `email` is not an email and `subscriptionType` is not a known tier.
 const malformedProfile = {
   success: true,
-  data: { id: "user_1", email: "not-an-email", name: null, subscriptionType: "GOLD" },
+  data: {
+    id: "user_1",
+    email: "not-an-email",
+    name: null,
+    subscriptionType: "GOLD",
+  },
 };
 
 beforeEach(() => {
@@ -39,7 +44,10 @@ afterEach(() => {
 
 describe("API contract boundary", () => {
   it("returns a response that matches the contract", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(validProfile)));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonResponse(validProfile)),
+    );
 
     const { data } = await getRequestorProfile({ throwOnError: true });
 
@@ -47,15 +55,21 @@ describe("API contract boundary", () => {
   });
 
   it("rejects a malformed response at the SDK boundary", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(malformedProfile)));
-
-    await expect(getRequestorProfile({ throwOnError: true })).rejects.toBeInstanceOf(
-      ZodError,
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonResponse(malformedProfile)),
     );
+
+    await expect(
+      getRequestorProfile({ throwOnError: true }),
+    ).rejects.toBeInstanceOf(ZodError);
   });
 
   it("never puts a malformed response into the Query cache", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonResponse(malformedProfile)));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonResponse(malformedProfile)),
+    );
     const queryClient = new QueryClient();
     const options = getRequestorProfileOptions();
 

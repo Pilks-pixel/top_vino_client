@@ -30,8 +30,10 @@ const libraryRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([studyRoute, libraryRoute]);
 
-export const createAppRouter = (queryClient: QueryClient, history?: RouterHistory) =>
-  createRouter({ routeTree, context: { queryClient }, history });
+export const createAppRouter = (
+  queryClient: QueryClient,
+  history?: RouterHistory,
+) => createRouter({ routeTree, context: { queryClient }, history });
 
 declare module "@tanstack/react-router" {
   interface Register {

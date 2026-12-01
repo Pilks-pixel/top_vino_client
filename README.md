@@ -10,10 +10,14 @@ Phone-first Vite single-page app for Top Vino learners. It is built and deployed
 | `npm run build` | Typecheck and build the static app into `dist/`. |
 | `npm test` | Run the tests (Vitest, jsdom). |
 | `npm run check-types` | Typecheck only. |
+| `npm run lint` | Lint with ESLint (TypeScript and React Hooks rules). |
+| `npm run format` / `npm run format:check` | Format with Prettier, or check formatting only. |
 | `npm run generate` | Regenerate `src/api/generated` from `backend.openapi.json`. |
 | `npm run check:generated` | CI check: fails if the committed generated code is stale. |
 
-Requires Node 22 or later. TypeScript is on 6.x because the pinned Hey API generator needs the JavaScript compiler API, which TypeScript 7 does not provide.
+`npm install` sets up a Husky pre-commit hook, as in the backend. The hook runs `npm run check-types`, then lint-staged, which runs ESLint and Prettier on the staged files. Generated code, the OpenAPI snapshot and Markdown are not formatted.
+
+Requires Node 22.22.1 or later (lint-staged's minimum). TypeScript is on 6.x because the pinned Hey API generator needs the JavaScript compiler API, which TypeScript 7 does not provide.
 
 ## API contract
 
