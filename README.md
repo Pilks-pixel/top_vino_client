@@ -17,7 +17,7 @@ Phone-first Vite single-page app for Top Vino learners. It is built and deployed
 
 `npm install` sets up a Husky pre-commit hook, as in the backend. The hook runs `npm run check-types`, then lint-staged, which runs ESLint and Prettier on the staged files. Generated code, the OpenAPI snapshot and Markdown are not formatted.
 
-Requires Node 22.22.1 or later (lint-staged's minimum). TypeScript is on 6.x because the pinned Hey API generator needs the JavaScript compiler API, which TypeScript 7 does not provide.
+Requires Node 22.22.1 or later (lint-staged's minimum). Type-checking and builds use TypeScript 7.0.2 through the `typescript-native` npm alias. The type-check script invokes that compiler directly because both packages provide a `tsc` executable. Hey API and ESLint use TypeScript 6.0.3 for its JavaScript compiler API.
 
 ## API contract
 
