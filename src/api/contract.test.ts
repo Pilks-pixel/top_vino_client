@@ -74,6 +74,7 @@ describe("API contract boundary", () => {
   const networkError = new TypeError("fetch failed");
 
   it.each<{
+    description: string;
     kind: ApiError["kind"];
     status: ApiError["status"];
     response: () => Response;
@@ -83,12 +84,14 @@ describe("API contract boundary", () => {
     attempts?: number;
   }>([
     {
+      description: "JSON data that violates the schema",
       kind: "contract",
       status: 200,
       response: () => jsonResponse(malformedProfile),
       cause: expect.any(ZodError),
     },
     {
+      description: "an HTML success page",
       kind: "contract",
       status: 200,
       response: () =>
@@ -96,6 +99,7 @@ describe("API contract boundary", () => {
       cause: expect.any(SyntaxError),
     },
     {
+      description: "malformed data without Content-Type",
       kind: "contract",
       status: 200,
       response: () =>
@@ -105,12 +109,14 @@ describe("API contract boundary", () => {
       cause: expect.any(ZodError),
     },
     {
+      description: "a 204 success",
       kind: "contract",
       status: 204,
       response: () => new Response(null, { status: 204 }),
       cause: expect.any(Error),
     },
     {
+      description: "a success with Content-Length zero",
       kind: "contract",
       status: 200,
       response: () =>
@@ -128,6 +134,7 @@ describe("API contract boundary", () => {
         ["rate-limited", 429],
       ] as const
     ).map(([kind, status]) => ({
+      description: `a valid error envelope with HTTP ${status}`,
       kind,
       status,
       response: () => jsonResponse(envelope, status),
@@ -136,12 +143,14 @@ describe("API contract boundary", () => {
       details: envelope.details,
     })),
     {
+      description: "an invalid error envelope",
       kind: "bad-request",
       status: 400,
       response: () => jsonResponse({ message: "Unvalidated message" }, 400),
       cause: { message: "Unvalidated message" },
     },
     {
+      description: "an HTML proxy error",
       kind: "unavailable",
       status: 502,
       response: () => new Response(proxyBody, { status: 502 }),
@@ -149,6 +158,7 @@ describe("API contract boundary", () => {
       attempts: 4,
     },
     {
+      description: "an empty server error",
       kind: "unavailable",
       status: 503,
       response: () => new Response(null, { status: 503 }),
@@ -156,6 +166,7 @@ describe("API contract boundary", () => {
       attempts: 4,
     },
     {
+      description: "a rejected fetch",
       kind: "network",
       status: undefined,
       response: () => {
@@ -165,7 +176,7 @@ describe("API contract boundary", () => {
       attempts: 4,
     },
   ])(
-    "normalizes $kind ($status) failures in the SDK and Query cache",
+    "normalizes $description as $kind in the SDK and Query cache",
     async ({
       kind,
       status,
