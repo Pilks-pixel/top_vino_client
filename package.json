@@ -17,7 +17,8 @@
     "prepare": "husky",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "sandcastle": "npx tsx .sandcastle/main.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.4",
@@ -27,6 +28,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@ai-hero/sandcastle": "0.18.0",
     "@eslint/js": "10.0.1",
     "@hey-api/openapi-ts": "0.99.0",
     "@testing-library/jest-dom": "8.0.0",
@@ -47,5 +49,8 @@
     "typescript-native": "npm:typescript@7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }
