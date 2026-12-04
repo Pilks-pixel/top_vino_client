@@ -9,19 +9,4 @@ export const createClientConfig: CreateClientConfig = config => ({
   // The backend's own pages (getRoot, getApiReference, getRobotsGuidance)
   // need `parseAs: "text"` per call.
   parseAs: "json",
-  fetch: async (input, init) => {
-    const response = await globalThis.fetch(input, init);
-    // The generated client returns `{}` for an empty success without
-    // validating it, and no operation in the contract returns one.
-    if (
-      response.ok &&
-      (response.status === 204 ||
-        response.headers.get("Content-Length") === "0")
-    ) {
-      throw new Error(
-        `Empty ${response.status} response breaks the API contract`,
-      );
-    }
-    return response;
-  },
 });
