@@ -11,6 +11,7 @@
     "build": "npm run check-types && vite build",
     "preview": "vite preview",
     "check-types": "node ./node_modules/typescript-native/bin/tsc --noEmit",
+    "typecheck": "npm run check-types",
     "test": "vitest run",
     "generate": "openapi-ts",
     "check:generated": "node scripts/check-generated.mjs",

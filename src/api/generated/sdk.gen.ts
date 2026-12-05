@@ -22,7 +22,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 /**
  * Browse live product routes and authentication capabilities
  */
-export const getApiReference = <ThrowOnError extends boolean = false>(options?: Options<GetApiReferenceData, ThrowOnError>): RequestResult<GetApiReferenceResponses, GetApiReferenceErrors, ThrowOnError> => (options?.client ?? client).get<GetApiReferenceResponses, GetApiReferenceErrors, ThrowOnError>({
+export const getApiReference = <ThrowOnError extends boolean = true>(options?: Options<GetApiReferenceData, ThrowOnError>): RequestResult<GetApiReferenceResponses, GetApiReferenceErrors, ThrowOnError> => (options?.client ?? client).get<GetApiReferenceResponses, GetApiReferenceErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetApiReferenceResponse.parseAsync(data),
     url: '/docs',
     ...options
@@ -31,7 +31,7 @@ export const getApiReference = <ThrowOnError extends boolean = false>(options?: 
 /**
  * Discourage indexing of the sandbox
  */
-export const getRobotsGuidance = <ThrowOnError extends boolean = false>(options?: Options<GetRobotsGuidanceData, ThrowOnError>): RequestResult<GetRobotsGuidanceResponses, GetRobotsGuidanceErrors, ThrowOnError> => (options?.client ?? client).get<GetRobotsGuidanceResponses, GetRobotsGuidanceErrors, ThrowOnError>({
+export const getRobotsGuidance = <ThrowOnError extends boolean = true>(options?: Options<GetRobotsGuidanceData, ThrowOnError>): RequestResult<GetRobotsGuidanceResponses, GetRobotsGuidanceErrors, ThrowOnError> => (options?.client ?? client).get<GetRobotsGuidanceResponses, GetRobotsGuidanceErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetRobotsGuidanceResponse.parseAsync(data),
     url: '/robots.txt',
     ...options
@@ -40,7 +40,7 @@ export const getRobotsGuidance = <ThrowOnError extends boolean = false>(options?
 /**
  * Identify the API sandbox and link to its reference
  */
-export const getRoot = <ThrowOnError extends boolean = false>(options?: Options<GetRootData, ThrowOnError>): RequestResult<GetRootResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetRootResponses, unknown, ThrowOnError>({
+export const getRoot = <ThrowOnError extends boolean = true>(options?: Options<GetRootData, ThrowOnError>): RequestResult<GetRootResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetRootResponses, unknown, ThrowOnError>({
     responseValidator: async (data) => await zGetRootResponse.parseAsync(data),
     url: '/',
     ...options
@@ -49,7 +49,7 @@ export const getRoot = <ThrowOnError extends boolean = false>(options?: Options<
 /**
  * Report process health
  */
-export const getHealth = <ThrowOnError extends boolean = false>(options?: Options<GetHealthData, ThrowOnError>): RequestResult<GetHealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetHealthResponses, unknown, ThrowOnError>({
+export const getHealth = <ThrowOnError extends boolean = true>(options?: Options<GetHealthData, ThrowOnError>): RequestResult<GetHealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetHealthResponses, unknown, ThrowOnError>({
     responseValidator: async (data) => await zGetHealthResponse.parseAsync(data),
     url: '/health',
     ...options
@@ -58,7 +58,7 @@ export const getHealth = <ThrowOnError extends boolean = false>(options?: Option
 /**
  * Report database readiness
  */
-export const getReadiness = <ThrowOnError extends boolean = false>(options?: Options<GetReadinessData, ThrowOnError>): RequestResult<GetReadinessResponses, GetReadinessErrors, ThrowOnError> => (options?.client ?? client).get<GetReadinessResponses, GetReadinessErrors, ThrowOnError>({
+export const getReadiness = <ThrowOnError extends boolean = true>(options?: Options<GetReadinessData, ThrowOnError>): RequestResult<GetReadinessResponses, GetReadinessErrors, ThrowOnError> => (options?.client ?? client).get<GetReadinessResponses, GetReadinessErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetReadinessResponse.parseAsync(data),
     url: '/ready',
     ...options
@@ -67,7 +67,7 @@ export const getReadiness = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Return this OpenAPI document
  */
-export const getOpenApiDocument = <ThrowOnError extends boolean = false>(options?: Options<GetOpenApiDocumentData, ThrowOnError>): RequestResult<GetOpenApiDocumentResponses, GetOpenApiDocumentErrors, ThrowOnError> => (options?.client ?? client).get<GetOpenApiDocumentResponses, GetOpenApiDocumentErrors, ThrowOnError>({
+export const getOpenApiDocument = <ThrowOnError extends boolean = true>(options?: Options<GetOpenApiDocumentData, ThrowOnError>): RequestResult<GetOpenApiDocumentResponses, GetOpenApiDocumentErrors, ThrowOnError> => (options?.client ?? client).get<GetOpenApiDocumentResponses, GetOpenApiDocumentErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetOpenApiDocumentResponse.parseAsync(data),
     url: '/openapi.json',
     ...options
@@ -76,7 +76,7 @@ export const getOpenApiDocument = <ThrowOnError extends boolean = false>(options
 /**
  * Get the requestor's user profile
  */
-export const getRequestorProfile = <ThrowOnError extends boolean = false>(options?: Options<GetRequestorProfileData, ThrowOnError>): RequestResult<GetRequestorProfileResponses, GetRequestorProfileErrors, ThrowOnError> => (options?.client ?? client).get<GetRequestorProfileResponses, GetRequestorProfileErrors, ThrowOnError>({
+export const getRequestorProfile = <ThrowOnError extends boolean = true>(options?: Options<GetRequestorProfileData, ThrowOnError>): RequestResult<GetRequestorProfileResponses, GetRequestorProfileErrors, ThrowOnError> => (options?.client ?? client).get<GetRequestorProfileResponses, GetRequestorProfileErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetRequestorProfileResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -90,7 +90,7 @@ export const getRequestorProfile = <ThrowOnError extends boolean = false>(option
 /**
  * Delete the requestor's user
  */
-export const deleteUser = <ThrowOnError extends boolean = false>(options: Options<DeleteUserData, ThrowOnError>): RequestResult<DeleteUserResponses, DeleteUserErrors, ThrowOnError> => (options.client ?? client).delete<DeleteUserResponses, DeleteUserErrors, ThrowOnError>({
+export const deleteUser = <ThrowOnError extends boolean = true>(options: Options<DeleteUserData, ThrowOnError>): RequestResult<DeleteUserResponses, DeleteUserErrors, ThrowOnError> => (options.client ?? client).delete<DeleteUserResponses, DeleteUserErrors, ThrowOnError>({
     responseValidator: async (data) => await zDeleteUserResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -104,7 +104,7 @@ export const deleteUser = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Get a user profile by ID
  */
-export const getUserProfile = <ThrowOnError extends boolean = false>(options: Options<GetUserProfileData, ThrowOnError>): RequestResult<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError> => (options.client ?? client).get<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError>({
+export const getUserProfile = <ThrowOnError extends boolean = true>(options: Options<GetUserProfileData, ThrowOnError>): RequestResult<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError> => (options.client ?? client).get<GetUserProfileResponses, GetUserProfileErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetUserProfileResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -118,7 +118,7 @@ export const getUserProfile = <ThrowOnError extends boolean = false>(options: Op
 /**
  * Update the requestor's user profile
  */
-export const updateUserProfile = <ThrowOnError extends boolean = false>(options: Options<UpdateUserProfileData, ThrowOnError>): RequestResult<UpdateUserProfileResponses, UpdateUserProfileErrors, ThrowOnError> => (options.client ?? client).put<UpdateUserProfileResponses, UpdateUserProfileErrors, ThrowOnError>({
+export const updateUserProfile = <ThrowOnError extends boolean = true>(options: Options<UpdateUserProfileData, ThrowOnError>): RequestResult<UpdateUserProfileResponses, UpdateUserProfileErrors, ThrowOnError> => (options.client ?? client).put<UpdateUserProfileResponses, UpdateUserProfileErrors, ThrowOnError>({
     responseValidator: async (data) => await zUpdateUserProfileResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -136,7 +136,7 @@ export const updateUserProfile = <ThrowOnError extends boolean = false>(options:
 /**
  * List visible decks for a user
  */
-export const listDecks = <ThrowOnError extends boolean = false>(options?: Options<ListDecksData, ThrowOnError>): RequestResult<ListDecksResponses, ListDecksErrors, ThrowOnError> => (options?.client ?? client).get<ListDecksResponses, ListDecksErrors, ThrowOnError>({
+export const listDecks = <ThrowOnError extends boolean = true>(options?: Options<ListDecksData, ThrowOnError>): RequestResult<ListDecksResponses, ListDecksErrors, ThrowOnError> => (options?.client ?? client).get<ListDecksResponses, ListDecksErrors, ThrowOnError>({
     responseValidator: async (data) => await zListDecksResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -150,7 +150,7 @@ export const listDecks = <ThrowOnError extends boolean = false>(options?: Option
 /**
  * Create a deck
  */
-export const createDeck = <ThrowOnError extends boolean = false>(options: Options<CreateDeckData, ThrowOnError>): RequestResult<CreateDeckResponses, CreateDeckErrors, ThrowOnError> => (options.client ?? client).post<CreateDeckResponses, CreateDeckErrors, ThrowOnError>({
+export const createDeck = <ThrowOnError extends boolean = true>(options: Options<CreateDeckData, ThrowOnError>): RequestResult<CreateDeckResponses, CreateDeckErrors, ThrowOnError> => (options.client ?? client).post<CreateDeckResponses, CreateDeckErrors, ThrowOnError>({
     responseValidator: async (data) => await zCreateDeckResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -168,7 +168,7 @@ export const createDeck = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Delete a deck
  */
-export const deleteDeck = <ThrowOnError extends boolean = false>(options: Options<DeleteDeckData, ThrowOnError>): RequestResult<DeleteDeckResponses, DeleteDeckErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDeckResponses, DeleteDeckErrors, ThrowOnError>({
+export const deleteDeck = <ThrowOnError extends boolean = true>(options: Options<DeleteDeckData, ThrowOnError>): RequestResult<DeleteDeckResponses, DeleteDeckErrors, ThrowOnError> => (options.client ?? client).delete<DeleteDeckResponses, DeleteDeckErrors, ThrowOnError>({
     responseValidator: async (data) => await zDeleteDeckResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -182,7 +182,7 @@ export const deleteDeck = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Get a deck
  */
-export const getDeck = <ThrowOnError extends boolean = false>(options: Options<GetDeckData, ThrowOnError>): RequestResult<GetDeckResponses, GetDeckErrors, ThrowOnError> => (options.client ?? client).get<GetDeckResponses, GetDeckErrors, ThrowOnError>({
+export const getDeck = <ThrowOnError extends boolean = true>(options: Options<GetDeckData, ThrowOnError>): RequestResult<GetDeckResponses, GetDeckErrors, ThrowOnError> => (options.client ?? client).get<GetDeckResponses, GetDeckErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetDeckResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -196,7 +196,7 @@ export const getDeck = <ThrowOnError extends boolean = false>(options: Options<G
 /**
  * Update a deck
  */
-export const updateDeck = <ThrowOnError extends boolean = false>(options: Options<UpdateDeckData, ThrowOnError>): RequestResult<UpdateDeckResponses, UpdateDeckErrors, ThrowOnError> => (options.client ?? client).put<UpdateDeckResponses, UpdateDeckErrors, ThrowOnError>({
+export const updateDeck = <ThrowOnError extends boolean = true>(options: Options<UpdateDeckData, ThrowOnError>): RequestResult<UpdateDeckResponses, UpdateDeckErrors, ThrowOnError> => (options.client ?? client).put<UpdateDeckResponses, UpdateDeckErrors, ThrowOnError>({
     responseValidator: async (data) => await zUpdateDeckResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -214,7 +214,7 @@ export const updateDeck = <ThrowOnError extends boolean = false>(options: Option
 /**
  * List cards in a deck
  */
-export const listCards = <ThrowOnError extends boolean = false>(options: Options<ListCardsData, ThrowOnError>): RequestResult<ListCardsResponses, ListCardsErrors, ThrowOnError> => (options.client ?? client).get<ListCardsResponses, ListCardsErrors, ThrowOnError>({
+export const listCards = <ThrowOnError extends boolean = true>(options: Options<ListCardsData, ThrowOnError>): RequestResult<ListCardsResponses, ListCardsErrors, ThrowOnError> => (options.client ?? client).get<ListCardsResponses, ListCardsErrors, ThrowOnError>({
     responseValidator: async (data) => await zListCardsResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -228,7 +228,7 @@ export const listCards = <ThrowOnError extends boolean = false>(options: Options
 /**
  * Create a card in a deck
  */
-export const createCard = <ThrowOnError extends boolean = false>(options: Options<CreateCardData, ThrowOnError>): RequestResult<CreateCardResponses, CreateCardErrors, ThrowOnError> => (options.client ?? client).post<CreateCardResponses, CreateCardErrors, ThrowOnError>({
+export const createCard = <ThrowOnError extends boolean = true>(options: Options<CreateCardData, ThrowOnError>): RequestResult<CreateCardResponses, CreateCardErrors, ThrowOnError> => (options.client ?? client).post<CreateCardResponses, CreateCardErrors, ThrowOnError>({
     responseValidator: async (data) => await zCreateCardResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -246,7 +246,7 @@ export const createCard = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Delete a card
  */
-export const deleteCard = <ThrowOnError extends boolean = false>(options: Options<DeleteCardData, ThrowOnError>): RequestResult<DeleteCardResponses, DeleteCardErrors, ThrowOnError> => (options.client ?? client).delete<DeleteCardResponses, DeleteCardErrors, ThrowOnError>({
+export const deleteCard = <ThrowOnError extends boolean = true>(options: Options<DeleteCardData, ThrowOnError>): RequestResult<DeleteCardResponses, DeleteCardErrors, ThrowOnError> => (options.client ?? client).delete<DeleteCardResponses, DeleteCardErrors, ThrowOnError>({
     responseValidator: async (data) => await zDeleteCardResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -260,7 +260,7 @@ export const deleteCard = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Get a card
  */
-export const getCard = <ThrowOnError extends boolean = false>(options: Options<GetCardData, ThrowOnError>): RequestResult<GetCardResponses, GetCardErrors, ThrowOnError> => (options.client ?? client).get<GetCardResponses, GetCardErrors, ThrowOnError>({
+export const getCard = <ThrowOnError extends boolean = true>(options: Options<GetCardData, ThrowOnError>): RequestResult<GetCardResponses, GetCardErrors, ThrowOnError> => (options.client ?? client).get<GetCardResponses, GetCardErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetCardResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -274,7 +274,7 @@ export const getCard = <ThrowOnError extends boolean = false>(options: Options<G
 /**
  * Update a card
  */
-export const updateCard = <ThrowOnError extends boolean = false>(options: Options<UpdateCardData, ThrowOnError>): RequestResult<UpdateCardResponses, UpdateCardErrors, ThrowOnError> => (options.client ?? client).put<UpdateCardResponses, UpdateCardErrors, ThrowOnError>({
+export const updateCard = <ThrowOnError extends boolean = true>(options: Options<UpdateCardData, ThrowOnError>): RequestResult<UpdateCardResponses, UpdateCardErrors, ThrowOnError> => (options.client ?? client).put<UpdateCardResponses, UpdateCardErrors, ThrowOnError>({
     responseValidator: async (data) => await zUpdateCardResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -292,7 +292,7 @@ export const updateCard = <ThrowOnError extends boolean = false>(options: Option
 /**
  * Submit a card review
  */
-export const submitReview = <ThrowOnError extends boolean = false>(options: Options<SubmitReviewData, ThrowOnError>): RequestResult<SubmitReviewResponses, SubmitReviewErrors, ThrowOnError> => (options.client ?? client).post<SubmitReviewResponses, SubmitReviewErrors, ThrowOnError>({
+export const submitReview = <ThrowOnError extends boolean = true>(options: Options<SubmitReviewData, ThrowOnError>): RequestResult<SubmitReviewResponses, SubmitReviewErrors, ThrowOnError> => (options.client ?? client).post<SubmitReviewResponses, SubmitReviewErrors, ThrowOnError>({
     responseValidator: async (data) => await zSubmitReviewResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -310,7 +310,7 @@ export const submitReview = <ThrowOnError extends boolean = false>(options: Opti
 /**
  * List cards due for the requestor
  */
-export const listDueCards = <ThrowOnError extends boolean = false>(options?: Options<ListDueCardsData, ThrowOnError>): RequestResult<ListDueCardsResponses, ListDueCardsErrors, ThrowOnError> => (options?.client ?? client).get<ListDueCardsResponses, ListDueCardsErrors, ThrowOnError>({
+export const listDueCards = <ThrowOnError extends boolean = true>(options?: Options<ListDueCardsData, ThrowOnError>): RequestResult<ListDueCardsResponses, ListDueCardsErrors, ThrowOnError> => (options?.client ?? client).get<ListDueCardsResponses, ListDueCardsErrors, ThrowOnError>({
     responseValidator: async (data) => await zListDueCardsResponse.parseAsync(data),
     security: [{
             in: 'cookie',
@@ -324,7 +324,7 @@ export const listDueCards = <ThrowOnError extends boolean = false>(options?: Opt
 /**
  * Get the requestor's progress for a card
  */
-export const getCardProgress = <ThrowOnError extends boolean = false>(options: Options<GetCardProgressData, ThrowOnError>): RequestResult<GetCardProgressResponses, GetCardProgressErrors, ThrowOnError> => (options.client ?? client).get<GetCardProgressResponses, GetCardProgressErrors, ThrowOnError>({
+export const getCardProgress = <ThrowOnError extends boolean = true>(options: Options<GetCardProgressData, ThrowOnError>): RequestResult<GetCardProgressResponses, GetCardProgressErrors, ThrowOnError> => (options.client ?? client).get<GetCardProgressResponses, GetCardProgressErrors, ThrowOnError>({
     responseValidator: async (data) => await zGetCardProgressResponse.parseAsync(data),
     security: [{
             in: 'cookie',

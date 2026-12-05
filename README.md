@@ -23,7 +23,23 @@ Requires Node 22.22.1 or later (lint-staged's minimum). Type-checking and builds
 
 [backend.openapi.json](./backend.openapi.json) is a saved snapshot of the backend's `/openapi.json`. [openapi-ts.config.ts](./openapi-ts.config.ts) feeds it to a pinned [Hey API](https://heyapi.dev) generator, which writes transport types, SDK operations, TanStack Query options and keys, and Zod schemas to `src/api/generated`. Builds never fetch a live API, and the generated code is committed and never edited by hand.
 
-SDK operations validate responses with the generated Zod schemas. [src/api/client-config.ts](./src/api/client-config.ts) is the client's runtime config. It parses every success body as JSON whatever its Content-Type says, and rejects empty successes such as a 204, because no operation in the contract returns one. So a response that breaks the contract throws at the SDK boundary and never reaches a screen or the Query cache. That includes the SPA's HTML page served by a missing `/api` rewrite. Error responses (4xx and 5xx) are thrown as returned, without validation. The backend's own pages (`getRoot`, `getApiReference`, `getRobotsGuidance`) need `parseAs: "text"` per call.
+SDK operations validate JSON responses with the generated Zod schemas. The runtime config parses success bodies as JSON regardless of Content-Type, so an SPA fallback page fails at the SDK boundary. The client also rejects empty successes such as a 204. The backend's own pages (`getRoot`, `getApiReference`, `getRobotsGuidance`) need `parseAs: "text"` per call.
+
+The SDK and generated Query options reject with `ApiError` by default. It carries the HTTP `status` when a response arrived and the original failure as `cause`. Use `message` and `details` for display. They come from an error body that passes `zErrorResponse` validation. Other failures use a generic message, including HTML proxy pages.
+
+| Kind | Failure |
+| --- | --- |
+| `unauthenticated` | HTTP 401 |
+| `forbidden` | HTTP 403 |
+| `not-found` | HTTP 404 |
+| `conflict` | HTTP 409 |
+| `rate-limited` | HTTP 429 |
+| `bad-request` | HTTP 400 and other 4xx responses |
+| `unavailable` | HTTP 5xx |
+| `network` | No response |
+| `contract` | A success response that fails parsing or validation |
+
+The app's Query client makes up to three retries for `network` and `unavailable`. All other failures stop after the first attempt.
 
 To pick up a backend change:
 
