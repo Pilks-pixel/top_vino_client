@@ -14,6 +14,52 @@ const learners = hosted
       { email: "second@example.test", password: "synthetic-second" },
     ];
 
+async function fulfillLocalSessionRequest(route) {
+  const request = route.request();
+  switch (new URL(request.url()).pathname) {
+    case "/api/auth/sign-in/email": {
+      const { email, password } = request.postDataJSON();
+      const index = learners.findIndex(
+        learner => learner.email === email && learner.password === password,
+      );
+      if (index < 0) return route.fulfill({ status: 401, json: {} });
+      return route.fulfill({
+        json: { user: { id: String(index) } },
+        headers: {
+          "Set-Cookie": `smoke-session=${index}; Path=/; HttpOnly; SameSite=Lax`,
+        },
+      });
+    }
+    case "/api/user/me": {
+      const cookie = (await request.allHeaders()).cookie ?? "";
+      const index = /(?:^|; )smoke-session=(\d+)/.exec(cookie)?.[1];
+      const learner = index === undefined ? undefined : learners[Number(index)];
+      if (!learner) return route.fulfill({ status: 401, json: {} });
+      return route.fulfill({
+        json: {
+          success: true,
+          data: {
+            id: index,
+            email: learner.email,
+            name: null,
+            subscriptionType: "FREE",
+          },
+        },
+      });
+    }
+    case "/api/auth/sign-out":
+      return route.fulfill({
+        json: { success: true },
+        headers: {
+          "Set-Cookie":
+            "smoke-session=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax",
+        },
+      });
+    default:
+      return route.fulfill({ status: 404, json: {} });
+  }
+}
+
 test("signs in, restores the session on reload and deep links, and signs out before switching accounts", async ({
   page,
   context,
@@ -25,53 +71,7 @@ test("signs in, restores the session on reload and deep links, and signs out bef
   }
 
   if (!hosted) {
-    // The local smoke exercises real browser navigation and cookies against a fixture.
-    await page.route("**/api/**", async route => {
-      const request = route.request();
-      switch (new URL(request.url()).pathname) {
-        case "/api/auth/sign-in/email": {
-          const { email, password } = request.postDataJSON();
-          const index = learners.findIndex(
-            learner => learner.email === email && learner.password === password,
-          );
-          if (index < 0) return route.fulfill({ status: 401, json: {} });
-          return route.fulfill({
-            json: { user: { id: String(index) } },
-            headers: {
-              "Set-Cookie": `smoke-session=${index}; Path=/; HttpOnly; SameSite=Lax`,
-            },
-          });
-        }
-        case "/api/user/me": {
-          const cookie = (await request.allHeaders()).cookie ?? "";
-          const index = /(?:^|; )smoke-session=(\d+)/.exec(cookie)?.[1];
-          const learner =
-            index === undefined ? undefined : learners[Number(index)];
-          if (!learner) return route.fulfill({ status: 401, json: {} });
-          return route.fulfill({
-            json: {
-              success: true,
-              data: {
-                id: index,
-                email: learner.email,
-                name: null,
-                subscriptionType: "FREE",
-              },
-            },
-          });
-        }
-        case "/api/auth/sign-out":
-          return route.fulfill({
-            json: { success: true },
-            headers: {
-              "Set-Cookie":
-                "smoke-session=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax",
-            },
-          });
-        default:
-          return route.fulfill({ status: 404, json: {} });
-      }
-    });
+    await page.route("**/api/**", fulfillLocalSessionRequest);
   }
 
   async function signIn(learner) {
