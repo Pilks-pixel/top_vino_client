@@ -71,7 +71,10 @@ test("signs in, restores the session on reload and deep links, and signs out bef
   }
 
   if (!hosted) {
-    await page.route("**/api/**", fulfillLocalSessionRequest);
+    await page.route(
+      url => url.pathname.startsWith("/api/"),
+      fulfillLocalSessionRequest,
+    );
   }
 
   async function signIn(learner) {
