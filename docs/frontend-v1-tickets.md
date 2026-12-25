@@ -1,5 +1,7 @@
 # Frontend V1: dependency-linked ticket drafts
 
+> For status and what to do next, read the [V1 roadmap](./frontend-v1-roadmap.md) first. The [first-journey spec](./frontend-v1-first-journey-spec.md) replaces Next.js with a Vite single-page app.
+
 Status: working roadmap and ticket drafts. The sequence and technology choices can change as the spec is refined in later grill sessions. No issues, infrastructure, or application code are created by this document.
 
 Parent specification: [Top Vino frontend V1](./frontend-v1-spec.md). Story numbers below refer to its User Stories.
