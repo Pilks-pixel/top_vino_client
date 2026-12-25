@@ -3,3 +3,7 @@ backend.openapi.json
 package-lock.json
 # Prose is left as written, as in the server.
 *.md
+
+.vercel/
+test-results/
+playwright-report/

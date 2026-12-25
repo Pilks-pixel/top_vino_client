@@ -1,6 +1,7 @@
-import { Link, Outlet } from "@tanstack/react-router";
+import { Link, Outlet, useRouteContext } from "@tanstack/react-router";
 
 export function AppShell() {
+  const { email, onSignOut } = useRouteContext({ from: "__root__" });
   return (
     <>
       <a className="skip-link" href="#main">
@@ -9,9 +10,13 @@ export function AppShell() {
       <header>
         <span className="brand">Top Vino</span>
         <nav aria-label="Primary">
-          <Link to="/">Study</Link>
+          <Link to="/study">Study</Link>
           <Link to="/library">Library</Link>
         </nav>
+        <div className="account">
+          <span>{email}</span>
+          <button onClick={onSignOut}>Sign out</button>
+        </div>
       </header>
       {/* shortcut: route changes don't move focus to #main or set
           document.title, so screen-reader users get no cue the screen

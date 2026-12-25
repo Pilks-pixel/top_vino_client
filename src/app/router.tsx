@@ -4,24 +4,34 @@ import {
   createRootRouteWithContext,
   createRoute,
   createRouter,
+  redirect,
 } from "@tanstack/react-router";
 
 import { LibraryScreen } from "../features/library/LibraryScreen";
 import { StudyScreen } from "../features/study/StudyScreen";
 import { AppShell } from "./AppShell";
 
-// shortcut: nothing reads RouterContext yet; it is here so route loaders can
-// prefetch through context.queryClient. Revisit with the first data-loading
-// feature: use it from a loader, or drop it for createRootRoute if none need it.
-export type RouterContext = { queryClient: QueryClient };
+export type RouterContext = {
+  queryClient: QueryClient;
+  email: string;
+  onSignOut: () => void;
+};
 
 const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: AppShell,
 });
 
-const studyRoute = createRoute({
+const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
+  beforeLoad: () => {
+    throw redirect({ to: "/library", replace: true });
+  },
+});
+
+const studyRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/study",
   component: StudyScreen,
 });
 
@@ -31,12 +41,12 @@ const libraryRoute = createRoute({
   component: LibraryScreen,
 });
 
-const routeTree = rootRoute.addChildren([studyRoute, libraryRoute]);
+const routeTree = rootRoute.addChildren([indexRoute, studyRoute, libraryRoute]);
 
 export const createAppRouter = (
-  queryClient: QueryClient,
+  context: RouterContext,
   history?: RouterHistory,
-) => createRouter({ routeTree, context: { queryClient }, history });
+) => createRouter({ routeTree, context, history });
 
 declare module "@tanstack/react-router" {
   interface Register {

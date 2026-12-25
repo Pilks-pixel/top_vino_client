@@ -58,3 +58,26 @@ The generated client calls the API under `/api`. The hosting rewrite that serves
 - `src/features/<feature>/`: one folder per feature, with its screens and tests together. Features call the API only through feature-owned services built on the generated query options, never from rendering components.
 - `src/api/generated/`: generated transport. Features and screens do not import it directly.
 - Shared UI belongs in a shared folder only once a second feature needs it.
+
+## Synthetic learner session
+
+The app checks the backend profile before showing Library or Study. Library is
+the default signed-in route and Study is at `/study`.
+
+To package the static SPA for a Vercel Hobby candidate, set
+`CANDIDATE_BACKEND_ORIGIN` to the isolated HTTPS backend origin and run
+`npm run build:vercel`. The output is `.vercel/output`, suitable for
+`vercel deploy --prebuilt` from the linked candidate project. Use a candidate
+preview with synthetic data and keep usage within the $0 limit. Configure the
+frontend origin as a trusted origin in the candidate backend. Keep Better Auth
+session settings and cookie handling on the backend, and serve API responses
+with `Cache-Control: private, no-store`. The Vercel output keeps the upstream
+origin in routing metadata and bypasses external rewrite caching for `/api`.
+
+Install the browser with `npx playwright install chromium --only-shell`, then
+run `npm run test:smoke` for the local browser test with a synthetic API fixture.
+To run the same journey against an isolated hosted candidate, set
+`SMOKE_APP_URL`, `SMOKE_EMAIL`, `SMOKE_PASSWORD`, `SMOKE_SECOND_EMAIL`, and
+`SMOKE_SECOND_PASSWORD` in the test process environment. The hosted run also
+checks the session cookie attributes, lifetime on issuance, and profile
+response cache headers.
