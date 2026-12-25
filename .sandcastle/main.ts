@@ -62,6 +62,7 @@ const agent = sandcastle.codex(
   CODEX_MODEL,
   useChatGPT
     ? {
+        effort: "medium",
         config: {
           cli_auth_credentials_store: "file",
           forced_login_method: "chatgpt",
