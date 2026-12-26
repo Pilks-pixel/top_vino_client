@@ -16,14 +16,15 @@ export function CreateDeckScreen() {
   const save = useMutation({ ...createDeckMutation(), networkMode: "always" });
   const [nameError, setNameError] = useState("");
 
-  function submit(event: SubmitEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (save.isPending) return;
 
     save.reset();
-    const name = String(new FormData(event.currentTarget).get("name")).trim();
-    const body = zCreateDeckBody.safeParse({ name, isPublic: false });
-    if (!body.success) {
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name")).trim();
+    const validation = zCreateDeckBody.safeParse({ name, isPublic: false });
+    if (!validation.success) {
       setNameError(
         name ? "Use 200 characters or fewer." : "Enter a deck name.",
       );
@@ -31,7 +32,7 @@ export function CreateDeckScreen() {
     }
     setNameError("");
     save.mutate(
-      { body: body.data },
+      { body: validation.data },
       {
         onSuccess: response => {
           const deckId = response.data.id;
@@ -56,7 +57,7 @@ export function CreateDeckScreen() {
       <Link to="/library">All decks</Link>
       <h1>Create deck</h1>
       <p>Your new deck will be private.</p>
-      <form className="library-form" onSubmit={submit} noValidate>
+      <form className="library-form" onSubmit={handleSubmit} noValidate>
         <label htmlFor="deck-name">Deck name</label>
         <input
           id="deck-name"

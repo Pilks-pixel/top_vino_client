@@ -150,26 +150,26 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
   const correctAnswer = "Spain";
   let deck;
   let card;
-  let attempts = 0;
-  let confirmCard;
-  const pendingCard = new Promise(resolve => {
-    confirmCard = resolve;
-  });
+  let cardSaveAttempts = 0;
+  const { promise: cardSaveConfirmation, resolve: confirmCardSave } =
+    Promise.withResolvers();
 
   await page.route(
     url => url.pathname.startsWith("/api/"),
     async route => {
       const request = route.request();
       const path = new URL(request.url()).pathname;
-      if (!path.startsWith("/api/deck"))
+      if (!path.startsWith("/api/deck")) {
         return fulfillLocalSessionRequest(route);
+      }
 
       expect((await request.allHeaders()).cookie).toContain("smoke-session=0");
-      const succeed = (data, status = 200) =>
+      const method = request.method();
+      const fulfillSuccess = (data, status = 200) =>
         route.fulfill({ status, json: { success: true, data } });
       if (path === "/api/deck") {
-        if (request.method() === "GET") return succeed(deck ? [deck] : []);
-        expect(request.method()).toBe("POST");
+        if (method === "GET") return fulfillSuccess(deck ? [deck] : []);
+        expect(method).toBe("POST");
         const body = request.postDataJSON();
         expect(body).toEqual({ name, isPublic: false });
         deck = {
@@ -181,15 +181,15 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
           createdAt: timestamp,
           updatedAt: timestamp,
         };
-        return succeed(deck, 201);
+        return fulfillSuccess(deck, 201);
       }
       if (path === `/api/deck/${deckId}`) {
-        expect(request.method()).toBe("GET");
-        return succeed(deck);
+        expect(method).toBe("GET");
+        return fulfillSuccess(deck);
       }
       expect(path).toBe(`/api/deck/${deckId}/cards`);
-      if (request.method() === "GET") return succeed(card ? [card] : []);
-      expect(request.method()).toBe("POST");
+      if (method === "GET") return fulfillSuccess(card ? [card] : []);
+      expect(method).toBe("POST");
       const body = request.postDataJSON();
       expect(body).toEqual({
         type: "basic",
@@ -197,8 +197,11 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
         correctAnswer,
         incorrectAnswers: [],
       });
-      if (++attempts === 1) return route.fulfill({ status: 500, json: {} });
-      await pendingCard;
+      cardSaveAttempts += 1;
+      if (cardSaveAttempts === 1) {
+        return route.fulfill({ status: 500, json: {} });
+      }
+      await cardSaveConfirmation;
       card = {
         ...body,
         id: "5416632a-0b09-403b-ac5f-206daa7ec56b",
@@ -211,7 +214,7 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
         createdAt: timestamp,
         updatedAt: timestamp,
       };
-      return succeed(card, 201);
+      return fulfillSuccess(card, 201);
     },
   );
 
@@ -222,11 +225,13 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
   await expect(page.getByText("You have no decks yet.")).toBeVisible();
 
   await page.getByRole("link", { name: "Create deck" }).click();
-  await page.getByLabel("Deck name").fill("   ");
-  await page.getByRole("button", { name: "Save deck" }).click();
+  const deckName = page.getByLabel("Deck name");
+  const saveDeck = page.getByRole("button", { name: "Save deck" });
+  await deckName.fill("   ");
+  await saveDeck.click();
   await expect(page.getByText("Enter a deck name.")).toBeVisible();
-  await page.getByLabel("Deck name").fill(name);
-  await page.getByRole("button", { name: "Save deck" }).click();
+  await deckName.fill(name);
+  await saveDeck.click();
 
   await expect(page.getByRole("heading", { name })).toBeVisible();
   await expect(page.getByText("Private deck")).toBeVisible();
@@ -257,7 +262,7 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
     page.getByRole("button", { name: "Saving card…" }),
   ).toBeDisabled();
   await expect(page.getByRole("heading", { name: question })).toHaveCount(0);
-  confirmCard();
+  confirmCardSave();
 
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
   await page.reload();
@@ -266,5 +271,5 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
   await page.reload();
   await page.getByRole("link", { name }).click();
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
-  expect(attempts).toBe(2);
+  expect(cardSaveAttempts).toBe(2);
 });

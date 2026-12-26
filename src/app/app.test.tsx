@@ -16,6 +16,7 @@ const profile = {
     subscriptionType: "FREE",
   },
 };
+const emptyDeckList = { success: true, data: [] };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -28,9 +29,7 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (request: Request) =>
-      request.url.endsWith("/deck")
-        ? json({ success: true, data: [] })
-        : json(profile),
+      request.url.endsWith("/deck") ? json(emptyDeckList) : json(profile),
     ),
   );
 });
@@ -45,7 +44,7 @@ describe("app shell", () => {
     const fetch = vi.fn(async (request: Request) => {
       if (request.url.endsWith("/user/me")) return json(profile);
       expect(request.url).toBe("http://localhost/api/deck");
-      if (request.method === "GET") return json({ success: true, data: [] });
+      if (request.method === "GET") return json(emptyDeckList);
       expect(await request.json()).toEqual({ name: "Rioja", isPublic: false });
       return json({}, 500);
     });
@@ -96,7 +95,7 @@ describe("app shell", () => {
         .fn()
         .mockResolvedValueOnce(json({}, 503))
         .mockResolvedValueOnce(json(profile))
-        .mockResolvedValueOnce(json({ success: true, data: [] })),
+        .mockResolvedValueOnce(json(emptyDeckList)),
     );
     render(
       <App history={createMemoryHistory({ initialEntries: ["/library"] })} />,
@@ -129,12 +128,12 @@ describe("app shell", () => {
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(json(profile))
-      .mockResolvedValueOnce(json({ success: true, data: [] }))
+      .mockResolvedValueOnce(json(emptyDeckList))
       .mockRejectedValueOnce(new TypeError("Offline"))
       .mockResolvedValueOnce(json({ success: true }))
       .mockResolvedValueOnce(json({ user: { id: nextProfile.data.id } }))
       .mockResolvedValueOnce(json(nextProfile))
-      .mockResolvedValueOnce(json({ success: true, data: [] }));
+      .mockResolvedValueOnce(json(emptyDeckList));
     vi.stubGlobal("fetch", fetch);
 
     const user = userEvent.setup();
