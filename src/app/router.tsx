@@ -7,6 +7,8 @@ import {
   redirect,
 } from "@tanstack/react-router";
 
+import { CreateDeckScreen } from "../features/library/CreateDeckScreen";
+import { DeckScreen } from "../features/library/DeckScreen";
 import { LibraryScreen } from "../features/library/LibraryScreen";
 import { StudyScreen } from "../features/study/StudyScreen";
 import { AppShell } from "./AppShell";
@@ -41,7 +43,32 @@ const libraryRoute = createRoute({
   component: LibraryScreen,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, studyRoute, libraryRoute]);
+const createDeckRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/library/new",
+  component: CreateDeckScreen,
+});
+
+const deckRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/library/decks/$deckId",
+  validateSearch: (search: Record<string, unknown>): { addCard?: boolean } => ({
+    addCard: search.addCard === true ? true : undefined,
+  }),
+  component: function DeckRoute() {
+    const { deckId } = deckRoute.useParams();
+    const { addCard } = deckRoute.useSearch();
+    return <DeckScreen deckId={deckId} addCard={Boolean(addCard)} />;
+  },
+});
+
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  studyRoute,
+  libraryRoute,
+  createDeckRoute,
+  deckRoute,
+]);
 
 export const createAppRouter = (
   context: RouterContext,

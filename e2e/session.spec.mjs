@@ -47,6 +47,8 @@ async function fulfillLocalSessionRequest(route) {
         },
       });
     }
+    case "/api/deck":
+      return route.fulfill({ json: { success: true, data: [] } });
     case "/api/auth/sign-out":
       return route.fulfill({
         json: { success: true },
@@ -134,4 +136,135 @@ test("signs in, restores the session on reload and deep links, and signs out bef
   );
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+});
+
+test("creates a private Deck and retries a failed Basic Card save", async ({
+  page,
+}) => {
+  test.skip(hosted, "Uses a controlled backend to exercise save failures.");
+
+  const deckId = "9a7b50c2-dd3f-4efb-9254-b65887523742";
+  const timestamp = "2026-01-01T00:00:00.000Z";
+  const name = "Wine regions";
+  const question = "Where is Rioja?";
+  const correctAnswer = "Spain";
+  let deck;
+  let card;
+  let attempts = 0;
+  let confirmCard;
+  const pendingCard = new Promise(resolve => {
+    confirmCard = resolve;
+  });
+
+  await page.route(
+    url => url.pathname.startsWith("/api/"),
+    async route => {
+      const request = route.request();
+      const path = new URL(request.url()).pathname;
+      if (!path.startsWith("/api/deck"))
+        return fulfillLocalSessionRequest(route);
+
+      expect((await request.allHeaders()).cookie).toContain("smoke-session=0");
+      const succeed = (data, status = 200) =>
+        route.fulfill({ status, json: { success: true, data } });
+      if (path === "/api/deck") {
+        if (request.method() === "GET") return succeed(deck ? [deck] : []);
+        expect(request.method()).toBe("POST");
+        const body = request.postDataJSON();
+        expect(body).toEqual({ name, isPublic: false });
+        deck = {
+          ...body,
+          id: deckId,
+          userId: "0",
+          topic: null,
+          lastReviewedAt: null,
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        };
+        return succeed(deck, 201);
+      }
+      if (path === `/api/deck/${deckId}`) {
+        expect(request.method()).toBe("GET");
+        return succeed(deck);
+      }
+      expect(path).toBe(`/api/deck/${deckId}/cards`);
+      if (request.method() === "GET") return succeed(card ? [card] : []);
+      expect(request.method()).toBe("POST");
+      const body = request.postDataJSON();
+      expect(body).toEqual({
+        type: "basic",
+        question,
+        correctAnswer,
+        incorrectAnswers: [],
+      });
+      if (++attempts === 1) return route.fulfill({ status: 500, json: {} });
+      await pendingCard;
+      card = {
+        ...body,
+        id: "5416632a-0b09-403b-ac5f-206daa7ec56b",
+        deckId,
+        referenceAnswer: null,
+        topic: null,
+        subtopic: null,
+        sourceType: null,
+        sourceMetadata: null,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
+      return succeed(card, 201);
+    },
+  );
+
+  await page.goto("/library");
+  await page.getByLabel("Email").fill(learners[0].email);
+  await page.getByLabel("Password").fill(learners[0].password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByText("You have no decks yet.")).toBeVisible();
+
+  await page.getByRole("link", { name: "Create deck" }).click();
+  await page.getByLabel("Deck name").fill("   ");
+  await page.getByRole("button", { name: "Save deck" }).click();
+  await expect(page.getByText("Enter a deck name.")).toBeVisible();
+  await page.getByLabel("Deck name").fill(name);
+  await page.getByRole("button", { name: "Save deck" }).click();
+
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+  await expect(page.getByText("Private deck")).toBeVisible();
+  const prompt = page.getByLabel("Prompt");
+  const answer = page.getByLabel("Answer");
+  const save = page.getByRole("button", { name: "Save card" });
+  await prompt.fill("   ");
+  await answer.fill("   ");
+  await save.click();
+  await expect(page.getByText("Enter a prompt.")).toBeVisible();
+  await expect(page.getByText("Enter an answer.")).toBeVisible();
+  await prompt.fill(question);
+  await answer.fill(correctAnswer);
+  await save.click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Could not save the card",
+  );
+  await expect(prompt).toHaveValue(question);
+  await expect(answer).toHaveValue(correctAnswer);
+
+  await page.getByRole("link", { name: "All decks" }).click();
+  await page.getByRole("link", { name }).click();
+  await page.getByRole("button", { name: "Add card" }).click();
+  await prompt.fill(question);
+  await answer.fill(correctAnswer);
+  await save.click();
+  await expect(
+    page.getByRole("button", { name: "Saving card…" }),
+  ).toBeDisabled();
+  await expect(page.getByRole("heading", { name: question })).toHaveCount(0);
+  confirmCard();
+
+  await expect(page.getByRole("heading", { name: question })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(correctAnswer, { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "All decks" }).click();
+  await page.reload();
+  await page.getByRole("link", { name }).click();
+  await expect(page.getByRole("heading", { name: question })).toBeVisible();
+  expect(attempts).toBe(2);
 });
