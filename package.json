@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "prototype:library": "vite --mode library-prototype --open /library?variant=C",
     "build": "npm run check-types && vite build",
     "preview": "vite preview",
     "check-types": "node ./node_modules/typescript-native/bin/tsc --noEmit",

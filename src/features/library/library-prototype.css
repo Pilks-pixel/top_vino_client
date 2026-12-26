@@ -1,0 +1,338 @@
+/* Throwaway styles for the Library prototype. */
+body:has(.library-prototype) {
+  background: #f7f3ed;
+  color: #2a2520;
+}
+
+body:has(.library-prototype) #root > :is(header, main) {
+  max-width: 66rem;
+}
+
+.library-prototype {
+  --ink: #2a2520;
+  --muted: #655951;
+  --paper: #fffcf8;
+  --line: #e2d7cd;
+  --accent: #6a293c;
+  --pale: #f3e7ea;
+  padding: clamp(0.5rem, 3vw, 2rem) 0 5.5rem;
+}
+
+.library-prototype :is(h1, h2, h3, p),
+.lp-dialog :is(h2, p) {
+  margin: 0;
+}
+
+.library-prototype :is(h1, h2),
+.lp-dialog h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.12;
+}
+
+.library-prototype h1 {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  letter-spacing: -0.06em;
+}
+
+.library-prototype h2,
+.lp-dialog h2 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  overflow-wrap: anywhere;
+}
+
+.library-prototype h3 {
+  font-size: 1rem;
+}
+
+.lp-top,
+.lp-detail-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.lp-top {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.25rem;
+}
+
+.lp-kicker,
+.lp-access {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.lp-kicker {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lp-tools,
+.lp-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lp-tools {
+  justify-content: space-between;
+  min-height: 3.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.library-prototype button,
+.lp-study-link {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.library-prototype .lp-primary,
+.lp-dialog .lp-danger {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 650;
+}
+
+.library-prototype .lp-link,
+.library-prototype .lp-text-danger {
+  background: transparent;
+  border-color: transparent;
+  color: var(--accent);
+  padding-inline: 0.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.lp-study-link {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+}
+
+.lp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.lp-split > :only-child,
+.lp-split > [hidden] + * {
+  grid-column: 1 / -1;
+}
+
+.lp-decks,
+.lp-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lp-decks {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lp-decks[hidden] {
+  display: none;
+}
+
+.library-prototype .lp-deck-row {
+  position: relative;
+  display: grid;
+  width: 100%;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.85rem 2rem 0.85rem 1rem;
+  overflow-wrap: anywhere;
+}
+
+.lp-deck-row > span:not(.lp-chevron),
+.lp-muted {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.library-prototype
+  .lp-deck-row:is(:hover, [aria-pressed="true"], [aria-expanded="true"]) {
+  background: var(--pale);
+  border-color: #b97c8e;
+}
+
+.lp-chevron {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+
+.lp-expand {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.lp-expand .lp-detail {
+  margin-top: 0.25rem;
+  border-left: 0.2rem solid #b97c8e;
+}
+
+.lp-tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.9rem;
+}
+
+.library-prototype .lp-tiles .lp-deck-row {
+  min-height: 8rem;
+  align-content: space-between;
+  padding: 1rem 2rem 1rem 1rem;
+}
+
+.lp-tiles strong {
+  font:
+    normal 1.5rem Georgia,
+    serif;
+}
+
+.lp-workspace {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+.lp-detail,
+.lp-form,
+.lp-empty {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.9rem, 3vw, 1.5rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+.lp-form {
+  margin-bottom: 0.75rem;
+  background: #fcf4f2;
+}
+
+.lp-detail .lp-form {
+  margin-bottom: 0;
+}
+
+.lp-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.lp-form :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  min-height: 2.75rem;
+  border: 1px solid #a7988c;
+  border-radius: 0.35rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: normal;
+}
+
+.lp-cards li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0;
+  overflow-wrap: anywhere;
+}
+
+.lp-cards li > div:first-child {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.lp-cards p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  white-space: pre-wrap;
+}
+
+.lp-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lp-dialog::backdrop {
+  background: #231b1c88;
+}
+
+.lp-dialog > * + * {
+  margin-top: 0.85rem;
+}
+
+.lp-switcher {
+  position: fixed;
+  z-index: 1;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem;
+  border-radius: 2rem;
+  background: #2e2429;
+  color: white;
+  box-shadow: 0 0.3rem 1.25rem #241b2140;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+.library-prototype .lp-switcher button {
+  min-width: 2.75rem;
+  border-radius: 1.5rem;
+  border-color: #6a5760;
+  background: #45353d;
+  color: white;
+  font-size: 1.25rem;
+}
+
+.lp-review {
+  max-width: 40rem;
+  margin: 1.5rem auto;
+}
+
+.lp-review > button {
+  justify-self: start;
+}
+
+@media (max-width: 42rem) {
+  .lp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-detail-top {
+    align-items: flex-start;
+  }
+}
