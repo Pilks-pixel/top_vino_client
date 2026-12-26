@@ -22,7 +22,7 @@ Parent specification: [Top Vino frontend V1](./frontend-v1-spec.md). Story numbe
 
 This is a guide, not a fixed delivery contract. Review the next slice before building it; use later grill sessions and what we learn from implementation to revisit scope, dependencies, and stack choices. Update the spec, these drafts, and any published issues together when a decision changes. Keep the launch gates below visible even if the order changes.
 
-The first integrated milestone uses synthetic data: **copy a starter deck → reveal and rate a card → retry a lost response safely → see updated progress**. It needs a signed-in test account, but does not wait for Topics, cloze authoring, full dashboards, or real-user onboarding.
+The first integrated milestone uses synthetic data: **create a Deck → add a Basic Card → reveal and rate it → retry a lost response safely → see updated progress**. It needs a signed-in test account, but does not wait for Topics, cloze authoring, full dashboards, or real-user onboarding.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
     UI -->|same-origin requests| F[Frontend forwarding path]
     F --> API[Backend API]
     API --> DB[(Database)]
-    DB -->|starter copy and eligible card| API
+    DB -->|saved Deck, Card, and eligible study work| API
     API -->|card| F --> UI
     UI -->|reveal locally, then submit rating with retry ID| F
     API -->|save review and schedule together| DB
@@ -50,7 +50,7 @@ Real learners enter only at **V1-14**, after these are proven on the actual cand
 - **Browser and release safety:** final origins, sessions, proxy security, compatible independent releases, and rollback work (V1-02, V1-13, V1-14).
 - **Invitations and email:** private onboarding and recovery work, including delivery to two providers and sender-token operation after more than seven days (V1-03, V1-14).
 - **Recovery:** encrypted independent backup and a successful restore of the full release schema, with realistic recovery targets and an operator response (V1-04, V1-14).
-- **Learner experience:** original starter content, real-phone and accessibility review, clear beta limitations, and a support/removal contact are accepted (V1-13, V1-14).
+- **Learner experience:** real-phone and accessibility review, clear beta limitations, and a support/removal contact are accepted (V1-13, V1-14).
 
 ### Slices
 
@@ -60,23 +60,22 @@ Real learners enter only at **V1-14**, after these are proven on the actual cand
 | V1-02 | Sign in through the independently deployed Next.js frontend | HITL | V1-01 | Frontend + backend work | 2, 25, 26, 27, 33, 34 |
 | V1-03 | Invite a learner and recover their password by email | HITL | V1-02 | Frontend + backend work | 1, 3, 4, 30, 35 |
 | V1-04 | Restore an encrypted backup from independent storage | HITL | V1-01 | Backend | 29, 31, 32, 35 |
-| V1-05A | First integrated starter study journey | AFK | V1-02 | Frontend + backend work | 4, 10, 14, 15, 16, 17, 18, 21, 27, 28 |
-| V1-05 | Create and edit a personal deck with basic cards | AFK | V1-05A | Frontend + backend work | 7, 8, 11, 25, 26, 27 |
+| V1-05A | First integrated study journey | AFK | V1-02 | Frontend + backend work | 4, 7, 8, 14, 15, 16, 17, 18, 21, 27, 28 |
+| V1-05 | Edit and delete owned Decks and Basic Cards | AFK | V1-05A | Frontend + backend work | 7, 8, 10, 11, 25, 26, 27 |
 | V1-06 | Organize decks into flat Topics safely | AFK | V1-05 | Frontend + backend work | 5, 6, 27 |
 | V1-07 | Author and preview valid cloze cards | AFK | V1-05 | Frontend + backend work | 9, 11, 25, 26 |
 | V1-08 | Complete basic-card study and daily allowance | AFK | V1-05A | Frontend + backend work | 4, 14, 15, 16, 17, 18, 27 |
 | V1-09 | Study every scope and practise forgotten cards | AFK | V1-06, V1-07, V1-08 | Frontend + backend work | 13, 14, 16, 17, 18, 19 |
-| V1-10 | Expand starter copies to Topics and cloze cards | AFK | V1-05A, V1-06, V1-07 | Frontend + backend work | 10, 27, 28 |
 | V1-11 | Archive and restore material without losing history | AFK | V1-06, V1-08 | Frontend + backend work | 6, 12, 14, 27 |
 | V1-12 | Expand progress and upcoming workload | AFK | V1-05A, V1-06, V1-08, V1-11 | Frontend + backend work | 20, 21, 22, 23, 24 |
-| V1-13 | Validate the complete mobile and accessible experience | HITL | V1-03, V1-09, V1-10, V1-11, V1-12 | Frontend + backend fixes as needed | 18, 25, 26, 34, 35 |
+| V1-13 | Validate the complete mobile and accessible experience | HITL | V1-03, V1-09, V1-11, V1-12 | Frontend + backend fixes as needed | 18, 25, 26, 34, 35 |
 | V1-14 | Admit the first learners through a gated beta release | HITL | V1-04, V1-13 | Frontend + backend operations | 1, 28, 29, 30, 31, 32, 33, 35 |
 
 ### Suggested order
 
 1. Establish the candidate and sign in with a synthetic account (V1-01, V1-02).
 2. Deliver and demonstrate the first integrated journey (V1-05A). Start the independent backup and email proofs as capacity allows; the seven-day email check needs lead time.
-3. Build personal authoring, Topics, cloze, and the complete study rules (V1-05–V1-09), following the blockers above. Extend starter copies, archive, and progress (V1-10–V1-12).
+3. Add editing and deletion, Topics, cloze, and the complete study rules (V1-05–V1-09), then Archive and progress (V1-11–V1-12).
 4. Check the full experience and all live gates before inviting anyone (V1-13, V1-14). Independent slices can move earlier when their stated dependencies are met.
 
 ## V1-01 - Establish an isolated, zero-cost beta candidate
@@ -193,61 +192,61 @@ Evaluate independently scheduled GitHub Actions and private Google Drive using a
 - [ ] Rehearse the <=24-hour data-loss / <=48-hour restoration targets and report observed limitations honestly. Best-effort cron is not a guaranteed SLA.
 - [ ] Define backup expiry/account-removal handling. Unmet cost/recovery requirements block beta launch.
 
-## V1-05A - First integrated starter study journey
+## V1-05A - First integrated study journey
 
 **Type:** AFK  
 **Blocked by:** V1-02  
-**Stories:** 4, 10, 14–18, 21, 27, 28  
+**Stories:** 4, 7, 8, 14–18, 21, 27, 28\
 **Tracker:** Frontend coordinator; backend companion required
 
 ### What to build
 
-With a synthetic signed-in learner and a small operator-reviewed original starter deck of basic cards, confirm a suggested timezone, copy the deck into Ungrouped, open it, reveal an answer, rate it, and see the saved review reflected in today's progress. Keep the current card and rating visible until the save is confirmed. Show clear loading, saving, retry, and error states.
+With a signed-in test account, create a private Deck and add a Basic Card with a prompt and answer. Open the Deck, reveal the answer, rate it, and see the saved Review reflected in today’s progress. Keep the current card and rating visible until the save is confirmed. Show clear loading, saving, retry, and error states.
 
 ### Backend work
 
-Provide an operator-controlled starter listing and atomic, authorized, idempotent copy with new owned identities and no copied history. Provide a bounded, stable Deck queue with due cards before new cards, a confirmed learner timezone, and server-enforced default allowance of 10 new cards per local day. Map Forgot/Hard/Good/Easy to 0/3/4/5 and save history, SM-2 schedule, and allowance atomically; give each logical review a stable retry identity and reject stale conflicting attempts explicitly. Return an authorized count of saved Reviews today from history. Preserve access checks and the pinned frontend/API contract.
+Reuse the authenticated Deck and Card create routes. Provide a bounded, stable Deck queue with due cards before new cards, a validated browser timezone, and a server-enforced default allowance of 10 new cards per local day. Map Forgot/Hard/Good/Easy to 0/3/4/5 and save history, SM-2 schedule, and allowance atomically; give each logical review a stable retry identity and reject stale conflicting attempts explicitly. Return an authorized count of saved Reviews today from history. Preserve access checks and the pinned frontend/API contract.
 
 ### Learner-facing acceptance check
 
-- [ ] I can copy the starter deck, open a card, reveal its answer, choose a rating, and see my Reviews today increase once after the save is confirmed, including after a reload.
+- [ ] I can create a private Deck, add a Basic Card, reveal its answer, choose a rating, and see my Reviews today increase once after the save is confirmed, including after a reload.
 - [ ] If the response is lost, I can retry the same submission without losing my place or creating a second review; a conflicting attempt explains what to do next.
 
 ### Acceptance criteria
 
-- [ ] Copy retries do not create duplicate or partial decks; the copy is private and independent of the original. Only approved original material is offered.
+- [ ] The saved Deck appears in the Library, and the saved Card appears in the Deck details. If the Deck saves and the Card does not, the learner can open the Deck and finish adding the Card.
 - [ ] The queue includes eligible new and due cards in the specified order; opening or revealing a card consumes no allowance. A first saved Forgot review does.
 - [ ] Concurrent submissions cannot bypass the learner-wide daily allowance or create partial history/schedule updates. Backend tests cover the 10th and 11th new card and local-day boundaries.
 - [ ] Ratings appear only after reveal; a pending or failed save is never shown as successful. Lost acknowledgements reconcile using the same identity, including after interruption; stale conflicts are recoverable.
-- [ ] Today's count uses saved Review history and the learner's confirmed timezone, counts Forgot, and excludes retry duplicates. Another learner cannot access the copy or progress.
+- [ ] Today's count uses saved Review history and the validated browser timezone, counts Forgot, and excludes retry duplicates. A separate two-account test checks that a private Deck is denied before a Viewer grant set up in test data. After the grant, the second learner can study the Deck with separate Reviews and Progress.
 - [ ] A focused end-to-end test exercises the complete journey, including a lost acknowledgement and reload. Later slices extend this baseline rather than rebuilding it.
 
-## V1-05 - Create and edit a personal deck with basic cards
+## V1-05 - Edit and delete owned Decks and Basic Cards
 
 **Type:** AFK  
 **Blocked by:** V1-05A  
-**Stories:** 7, 8, 11, 25, 26, 27  
-**Tracker:** Frontend coordinator; backend companion required
+**Stories:** 7, 8, 10, 11, 25, 26, 27\
+**Tracker:** [Frontend #13](https://github.com/Pilks-pixel/top_vino_client/issues/13). Open a backend companion issue if the existing routes need changes.
 
 ### What to build
 
-From an empty Library, create a deck, add a text prompt/answer card, open it again, and edit it. Use full-page phone editing, ordinary user-facing validation, and safe save/error behavior.
+Rename an owned Deck, edit a Basic Card’s prompt or answer, and delete owned material under the agreed deletion rule. Use full-page phone editing, clear validation, and a confirmation that explains what deletion removes.
 
 ### Backend work
 
-Verify and tighten the actual basic-card/deck contracts needed by this flow: nonempty required content, owned access, consistent error shapes, bounded payloads, and no silent truncation. Preserve compatibility intentionally rather than assuming current generic card storage guarantees a usable Basic Card.
+Verify the existing edit and delete routes for owned Decks and Basic Cards, including a Deck with Cards and material with saved study history. Confirm the deletion rule in [frontend #13](https://github.com/Pilks-pixel/top_vino_client/issues/13) before exposing permanent deletion for studied material. The current proposal uses Archive to keep that history.
 
 ### Learner-facing acceptance check
 
-- [ ] I can create a deck, add a basic card, and find my changes after returning.
+- [ ] I can edit my Deck and Card, find the saved changes after reload, and confirm deletion of material eligible under the agreed rule.
 
 ### Acceptance criteria
 
-- [ ] Create/read/edit works end-to-end and persists across reload.
+- [ ] Deck and Card edits persist across reload.
 - [ ] Empty required text and oversized content are rejected with useful field/request errors.
-- [ ] Another learner cannot read/edit private content by changing IDs.
+- [ ] Another learner cannot read, edit, or delete private content by changing IDs.
 - [ ] Unsaved changes are protected against accidental navigation; failed saves retain editor input.
-- [ ] There is no unimplemented permanent-delete button, rich text, upload control, or card-type conversion.
+- [ ] Deletion shows what will be removed. After confirmation, successful deletion updates the Library and study views. A failed deletion leaves the content visible.
 - [ ] Editing a previously reviewed card preserves its scheduling/history.
 - [ ] Tests use existing backend factories/contracts and focused frontend interactions.
 
@@ -367,34 +366,6 @@ Extend eligible-work selection to the authorized scopes with bounded pagination,
 - [ ] Saved work survives leaving/reloading; transient practice need not.
 - [ ] Deterministic interaction tests cover prompt/reveal/save/retry/complete/practice.
 
-## V1-10 - Expand starter copies to Topics and cloze cards
-
-**Type:** AFK  
-**Blocked by:** V1-05A, V1-06, V1-07  
-**Stories:** 10, 27, 28  
-**Tracker:** Frontend coordinator; backend companion required
-
-### What to build
-
-Extend the V1-05A starter catalog so a learner can copy supported basic and cloze material into Ungrouped or one owned Topic.
-
-### Backend work
-
-Define operator-controlled starter publication and an atomic, authorized copy operation. Copy supported content with new identities, not ownership, collaborators, progress, reviews, or other learner data.
-
-### Learner-facing acceptance check
-
-- [ ] I can copy a starter deck into my chosen location and edit my copy without changing the original.
-
-### Acceptance criteria
-
-- [ ] Only approved original starter material is listed; ordinary learners cannot self-publish catalog entries.
-- [ ] Basic and valid cloze content round-trip into an owned copy.
-- [ ] Retrying one copy action does not leave duplicate/partial copies.
-- [ ] Editing the copy cannot change the original or anyone else's material.
-- [ ] Updating the original does not silently update existing copies; the UI explains this.
-- [ ] Empty/error/loading catalog states work; no public discovery or collaboration feature is introduced.
-
 ## V1-11 - Archive and restore material without losing history
 
 **Type:** AFK  
@@ -421,7 +392,7 @@ Add consistent archive filtering/restoration across library, scoped study, submi
 - [ ] Restoring a deck does not restore cards independently archived earlier.
 - [ ] Review history and scheduling state survive; restored overdue material becomes eligible according to its retained schedule.
 - [ ] Topic removal still preserves archived decks.
-- [ ] No foreign-owned archive/restore or ordinary permanent-delete action is possible.
+- [ ] Only the owner can archive or restore the material.
 
 ## V1-12 - Expand progress and upcoming workload
 
@@ -455,7 +426,7 @@ Add bounded authorized aggregates over persisted history and current active sche
 ## V1-13 - Validate the complete mobile and accessible experience
 
 **Type:** HITL  
-**Blocked by:** V1-03, V1-09, V1-10, V1-11, V1-12  
+**Blocked by:** V1-03, V1-09, V1-11, V1-12\
 **Stories:** 18, 25, 26, 34, 35  
 **Tracker:** Frontend coordinator; backend corrections where failures require them
 
@@ -485,7 +456,7 @@ Resolve contract/error/authorization defects exposed by integration. Preserve sa
 
 **Type:** HITL  
 **Blocked by:** V1-04, V1-13  
-**Stories:** 1, 28, 29, 30, 31, 32, 33, 35  
+**Stories:** 1, 29, 30, 31, 32, 33, 35\
 **Tracker:** Frontend coordinator with backend operations
 
 ### What to build
@@ -494,7 +465,7 @@ Release the approved personal beta to 5-10 individually invited learners only af
 
 ### Backend/operations work
 
-Recheck the actual retained-data environment, signing/sender/backup credentials, deployment compatibility, rollback, cost controls, and isolation from sandbox tooling. The operator supplies the reviewed starter set and handles invitations.
+Recheck the actual retained-data environment, signing/sender/backup credentials, deployment compatibility, rollback, cost controls, and isolation from sandbox tooling. The operator handles invitations.
 
 ### Learner-facing acceptance check
 
@@ -507,7 +478,7 @@ Recheck the actual retained-data environment, signing/sender/backup credentials,
 - [ ] $0 controls, actual capacity, provider eligibility, and no-billing assumptions are current, including shared account quotas.
 - [ ] Real-browser cookies/reset links/proxy identity and independent frontend/API rollback combinations pass on final origins.
 - [ ] No preview/synthetic job can reach or reset retained beta data.
-- [ ] Accounts are individual, starter content is original/reviewed, and the cohort is personally onboarded.
+- [ ] Accounts are individual and the operator onboards the cohort personally.
 - [ ] Availability/recovery limitations and account-removal contact are visible; the app makes no official WSET/exam-performance claim.
 - [ ] Any unmet gate postpones learner admission; it does not silently relax privacy, recovery, browser security, or budget.
 - [ ] Reassessment before commercial use and periodic quota/credential/backup checks have an identified operator.
