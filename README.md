@@ -4,21 +4,11 @@ Phone-first Vite single-page app for Top Vino learners. It is built and deployed
 
 ## Local development
 
-1. Follow the [backend setup](https://github.com/Pilks-pixel/top_vino_backend#local-development) to install its dependencies and create its `.env`. Set `FRONTEND_URL=http://localhost:5173` in that file so the backend accepts sign-in requests from Vite.
-2. From the backend directory, start PostgreSQL in Docker, apply migrations, and start the API on port `8000`.
+For initial setup, follow the [backend setup](https://github.com/Pilks-pixel/top_vino_backend#local-development) and run `npm ci` in the client directory. Set `FRONTEND_URL=http://localhost:5173` in the backend `.env` so the backend accepts sign-in requests from Vite.
 
-   ```sh
-   docker compose up -d postgres
-   npx prisma migrate deploy
-   npm run dev
-   ```
-
-3. In a separate terminal, run these commands from the client directory.
-
-   ```sh
-   npm ci
-   npm run dev -- --strictPort
-   ```
+1. If PostgreSQL is stopped, run `docker compose up -d postgres` from the backend directory. Docker keeps the database between sessions.
+2. With PostgreSQL running, run `npx prisma migrate deploy` from the backend directory when setting up a fresh database or after pulling new migrations. Then run `npm run dev` from the same directory to start the API on port `8000`.
+3. In a separate terminal, start Vite from the client directory with `npm run dev -- --strictPort`.
 
 4. Open `http://localhost:5173` and sign in with a local test account. If you need one, follow the [local test data guide](https://github.com/Pilks-pixel/top_vino_backend/blob/main/docs/api-reference.md#local-development-seed-fixture).
 
