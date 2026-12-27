@@ -1,15 +1,14 @@
 # Top Vino frontend V1 roadmap
 
-Last updated: 24 December 2026
+Last updated: 26 December 2026
 
 This roadmap shows what we are building, what is finished and what to do next. For full details of each step, see the [ticket drafts](./frontend-v1-tickets.md). For the first milestone in detail, see the [first-journey spec](./frontend-v1-first-journey-spec.md).
 
 ## What to do next
 
-1. **Check issue [#2: Sign in and restore a learner session](https://github.com/Pilks-pixel/top_vino_client/issues/2).** The code is written, but no one has checked it against the checklist in the issue yet. Then close the issue.
-2. **Start issue [#3: Discover and copy a Starter Deck](https://github.com/Pilks-pixel/top_vino_client/issues/3).** Start with the backend work. The backend does not yet have starter decks.
-3. **Plan the screen-design session.** Agree the look and layout before building the final screens for #3 to #6. Backend work does not need to wait for this.
-4. **Fix the issue links on GitHub.** Three "blocked by" links in the issue text are missing on GitHub: #5 by #4, #6 by #5, and #7 by #6. Add them so the issue board shows the right order.
+1. **Start issue [#3: Create a Deck and add a Basic Card](https://github.com/Pilks-pixel/top_vino_client/issues/3).** Reuse the existing backend routes.
+2. **Plan the screen-design session.** Agree the look and layout before building the final screens for #3 to #6. Backend work does not need to wait for this.
+3. **Fix the issue links on GitHub.** Three "blocked by" links in the issue text are missing on GitHub: #5 by #4, #6 by #5, and #7 by #6. Add them so the issue board shows the right order.
 
 ## The big picture
 
@@ -29,8 +28,8 @@ flowchart LR
 
 | Phase | What a learner gets | Ticket IDs | Status |
 | --- | --- | --- | --- |
-| 1. First study journey | Sign in, copy a starter deck, study a card, see progress | V1-02, V1-05A | In progress (2 of 8 issues done) |
-| 2. Full learning features | Make own decks, Topics, cloze cards, archive, full progress | V1-05 to V1-12 | Not started |
+| 1. First study journey | Sign in, create a Deck and Card, study the Card, see progress | V1-02, V1-05A | In progress (3 of 8 issues done) |
+| 2. Full learning features | Edit and delete owned material, Topics, cloze cards, archive, full progress | V1-05 to V1-09, V1-11, V1-12 | Not started |
 | 3. Safety checks for real users | Invitations, password reset, backups, a separate beta setup | V1-01, V1-03, V1-04 | Not started |
 | 4. Final check and launch | A tested app for 5 to 10 invited learners | V1-13, V1-14 | Not started |
 
@@ -38,7 +37,7 @@ We use only test accounts with made-up data until Phase 4. Real learners join on
 
 ## Phase 1: First study journey
 
-**Goal:** A test learner can sign in, copy a starter deck, study one card, rate it and see their progress go up. If the connection drops while saving, a retry must not save the review twice.
+**Goal:** A test learner can sign in, create a private Deck, add a Basic Card, study it, rate it and see their progress go up. If the connection drops while saving, a retry must not save the review twice.
 
 Do the issues in this order. Each one needs the one before it.
 
@@ -46,22 +45,22 @@ Do the issues in this order. Each one needs the one before it.
 | --- | --- | --- | --- |
 | 1 | [#1](https://github.com/Pilks-pixel/top_vino_client/issues/1) | Set up the app and save a copy of the backend's API description | ✅ Done |
 | 2 | [#8](https://github.com/Pilks-pixel/top_vino_client/issues/8) | Turn backend errors into clear, predictable messages | ✅ Done |
-| 3 | [#2](https://github.com/Pilks-pixel/top_vino_client/issues/2) | Sign in, stay signed in after a reload, sign out | ▶️ Next: built, needs checking |
-| 4 | [#3](https://github.com/Pilks-pixel/top_vino_client/issues/3) | Find a starter deck and copy it to your library | ⏳ Waiting for #2 and backend work |
-| 5 | [#4](https://github.com/Pilks-pixel/top_vino_client/issues/4) | Open the copied deck and its list of cards to study | ⏳ Waiting |
+| 3 | [#2](https://github.com/Pilks-pixel/top_vino_client/issues/2) | Sign in, stay signed in after a reload, sign out | ✅ Closed on GitHub |
+| 4 | [#3](https://github.com/Pilks-pixel/top_vino_client/issues/3) | Create a private Deck and add a Basic Card | ▶️ Next |
+| 5 | [#4](https://github.com/Pilks-pixel/top_vino_client/issues/4) | Open the learner’s Deck and start its study queue | ⏳ Waiting |
 | 6 | [#5](https://github.com/Pilks-pixel/top_vino_client/issues/5) | Rate a card, save the review and show progress | ⏳ Waiting |
 | 7 | [#6](https://github.com/Pilks-pixel/top_vino_client/issues/6) | Recover safely when a save is interrupted | ⏳ Waiting |
 | 8 | [#7](https://github.com/Pilks-pixel/top_vino_client/issues/7) | Test the whole journey on the hosted app | ⏳ Waiting |
 
 The parent spec is backend issue [#74](https://github.com/Pilks-pixel/top_vino_backend/issues/74).
 
-**Backend work is the main risk.** Issues #3 to #6 each need new backend features. None of these exist yet:
-
-- listing and copying starter decks
+Issues #4 to #6 still need backend study work:
 - a study queue that shows due cards first and allows 10 new cards a day
 - saving a review so that a retry cannot count twice
 - recording each review's local date
 - a count of today's reviews
+
+**Separate sharing check:** Use two test accounts and a private Deck. Verify the second learner is denied before receiving Viewer access, then can study the Deck with separate progress. Set up the grant in test data.
 
 ## Phase 2: Full learning features
 
@@ -71,15 +70,13 @@ Start when Phase 1 is done. The arrows show which step must finish first.
 
 ```mermaid
 flowchart LR
-    A["After Phase 1"]:::wait --> S05["V1-05<br/>Own decks and<br/>basic cards"]
+    A["After Phase 1"]:::wait --> S05["V1-05<br/>Edit and delete<br/>owned material"]
     A --> S08["V1-08<br/>Full deck study and<br/>daily new-card limit"]
     S05 --> S06["V1-06<br/>Topics"]
     S05 --> S07["V1-07<br/>Cloze cards"]
     S06 --> S09["V1-09<br/>Study everything,<br/>practise forgotten cards"]
     S07 --> S09
     S08 --> S09
-    S06 --> S10["V1-10<br/>Copy starter decks<br/>into a Topic"]
-    S07 --> S10
     S06 --> S11["V1-11<br/>Archive and restore"]
     S08 --> S11
     S11 --> S12["V1-12<br/>Full progress and<br/>upcoming work"]
@@ -88,12 +85,11 @@ flowchart LR
 
 | ID | What a learner can do |
 | --- | --- |
-| V1-05 | Create a deck, add basic question-and-answer cards and edit them |
+| V1-05 | Edit and delete owned Decks and Basic Cards ([frontend #13](https://github.com/Pilks-pixel/top_vino_client/issues/13)) |
 | V1-06 | Group decks into Topics, and remove a Topic without losing its decks |
 | V1-07 | Make fill-in-the-blank (cloze) cards and preview them |
 | V1-08 | Study any deck and change their daily new-card limit |
 | V1-09 | Study the whole library, a Topic or a deck, and practise forgotten cards |
-| V1-10 | Copy starter decks, including cloze cards, into a Topic or into Ungrouped |
 | V1-11 | Archive cards or decks and restore them with their history |
 | V1-12 | See what is due, recent activity, their study streak and upcoming work |
 
@@ -121,7 +117,7 @@ Today we have only a disposable sandbox. It is not the separate beta setup that 
 
 | ID | What happens | Needs first |
 | --- | --- | --- |
-| V1-13 | Test the whole app on real phones and desktops, including keyboard and screen-reader use | V1-03, V1-09, V1-10, V1-11, V1-12 |
+| V1-13 | Test the whole app on real phones and desktops, including keyboard and screen-reader use | V1-03, V1-09, V1-11, V1-12 |
 | V1-14 | Invite the first 5 to 10 learners | V1-04, V1-13 |
 
 ### Launch gates
@@ -132,7 +128,7 @@ Before V1-14, all of these must be true on the real setup:
 - [ ] **Safe in the browser:** sign-in, browser sessions and the backend connection work. We can undo a frontend or backend release on its own.
 - [ ] **Email works:** invitations and password resets reach real inboxes.
 - [ ] **Backups work:** we have restored an encrypted backup and checked the data.
-- [ ] **Ready for learners:** starter content is original. We have tested the app on phones, and with keyboards and screen readers. Learners know the limits of the beta and who to contact.
+- [ ] **Ready for learners:** we have tested the app on phones, and with keyboards and screen readers. Learners know the limits of the beta and who to contact.
 
 If any gate fails, the launch waits. We do not lower the bar.
 
@@ -157,7 +153,6 @@ The first-journey spec replaces these points in the ticket drafts:
 | Word | Meaning |
 | --- | --- |
 | API | The way the app talks to the backend server |
-| Starter deck | A ready-made deck that learners copy and then own |
 | Review | One saved rating of one card |
 | Cloze card | A card with words blanked out |
 | Topic | A group of decks |

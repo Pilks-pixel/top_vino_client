@@ -2,6 +2,18 @@
 
 Phone-first Vite single-page app for Top Vino learners. It is built and deployed independently of the API ([top_vino_backend](https://github.com/Pilks-pixel/top_vino_backend)). Plans live in [docs/](./docs).
 
+## Local development
+
+For initial setup, follow the [backend setup](https://github.com/Pilks-pixel/top_vino_backend#local-development) and run `npm ci` in the client directory. Set `FRONTEND_URL=http://localhost:5173` in the backend `.env` so the backend accepts sign-in requests from Vite.
+
+1. If PostgreSQL is stopped, run `docker compose up -d postgres` from the backend directory. Docker keeps the database between sessions.
+2. With PostgreSQL running, run `npx prisma migrate deploy` from the backend directory when setting up a fresh database or after pulling new migrations. Then run `npm run dev` from the same directory to start the API on port `8000`.
+3. In a separate terminal, start Vite from the client directory with `npm run dev -- --strictPort`.
+
+4. Open `http://localhost:5173` and sign in with a local test account. If you need one, follow the [local test data guide](https://github.com/Pilks-pixel/top_vino_backend/blob/main/docs/api-reference.md#local-development-seed-fixture).
+
+Vite forwards `/api` requests to `http://localhost:8000`, so the browser uses the same address for the app and its session cookie.
+
 ## Commands
 
 | Command | What it does |
@@ -50,7 +62,7 @@ CI runs `npm run check:generated`, which regenerates from the snapshot and fails
 
 Running it locally changes your working tree. It overwrites `src/api/generated` in place, so hand edits there are lost and extra files are deleted. After a failure, the folder already holds the fresh output, ready to review and commit.
 
-The generated client calls the API under `/api`. The hosting rewrite that serves it is configured separately.
+The generated client calls the API under `/api`. Vite forwards these requests during development. Vercel uses its own routing rules for deployed builds.
 
 ## Structure
 

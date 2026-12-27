@@ -15,7 +15,7 @@ V1 is a personal, non-commercial, invite-only beta for 5-10 learners. It must re
 V1 is a private flashcard app for invited learners. It runs online, with a phone-first interface that also works on desktop.
 
 1. Accept an invitation and establish an email/password login.
-2. Choose an original starter deck or create personal study material.
+2. Create a private Deck and add a Basic Card with a prompt and an answer.
 3. Organize decks into optional, flat Topics.
 4. Review due cards and a small daily allowance of new cards.
 5. Return later to retained progress, upcoming reviews, and clear activity summaries.
@@ -36,7 +36,7 @@ The frontend uses Next.js, TypeScript, TanStack Query, Tailwind, and selectively
 
 The full MVP study loop is **recall → explain → revise**. V1 provides the recall step through spaced-repetition flashcards.
 
-The next milestone adds checklist-based written practice, starting with a small set of original short-answer prompts on the starter deck’s topic. Learners write an explanation, compare it with a reviewed example answer and checklist, then revise their answer to add a missing point or clarify a weak link. Written practice runs separately from scheduled flashcard Reviews. The milestone succeeds when beta learners who return for due cards can also point to a concrete improvement in a revised answer.
+The next milestone adds checklist-based written practice, starting with a small set of original short-answer prompts on a focused wine theory topic. Learners write an explanation, compare it with a reviewed example answer and checklist, then revise their answer to add a missing point or clarify a weak link. Written practice runs separately from scheduled flashcard Reviews. The milestone succeeds when beta learners who return for due cards can also point to a concrete improvement in a revised answer.
 
 ### Deferred decisions
 
@@ -55,7 +55,7 @@ The next milestone adds checklist-based written practice, starting with a small 
 7. As a learner, I want to create, view, and edit my decks, so that I can build a personal library.
 8. As a learner, I want to create and edit text prompt/answer cards, so that I can practise factual recall.
 9. As a learner, I want to select text to hide in a Cloze Card and preview it, so that I can create valid fill-the-gap material without writing markup.
-10. As a learner, I want to copy a reviewed starter deck into my library, so that I can begin studying immediately and customize my own copy.
+10. As a learner, I want to delete my own Decks and Basic Cards when I no longer need them, with a clear warning about what will be removed.
 11. As a learner, I want ordinary card edits to preserve scheduling and history, so that corrections do not erase my work.
 12. As a learner, I want to archive and restore cards/decks, so that I can remove material from study without destroying its history.
 13. As a learner, I want to study my whole library, a Topic, or one Deck through the same reviewer, so that the interaction stays familiar.
@@ -73,7 +73,7 @@ The next milestone adds checklist-based written practice, starting with a small 
 25. As a learner, I want comfortable phone controls and keyboard-accessible desktop interactions, so that I can use the app on either device.
 26. As a learner, I want understandable loading, empty, expired-session, and error states, so that I know what happened and what to do next.
 27. As a learner, I want my library and progress isolated from other learners, so that invitations do not imply shared access.
-28. As the operator, I want to author and review a small original starter set, so that the first experience is useful without building a whole course.
+28. As the operator, I want to verify private sharing with two test accounts, so that I can check access and progress isolation.
 29. As the operator, I want beta and sandbox environments kept separate, so that sandbox resets cannot erase learners' work.
 30. As the operator, I want failed email delivery or revoked sender credentials to be visible, so that recovery does not fail silently.
 31. As the operator, I want encrypted, independently stored backups and a rehearsed restore, so that I can recover retained data after a serious failure.
@@ -92,7 +92,6 @@ The shared domain glossary remains authoritative; do not create a competing fron
 | --- | --- |
 | Topic | Flat, user-owned grouping of decks. A deck has zero or one Topic. Topic membership grants no access. Removing a Topic ungroups its decks, including archived decks, without deleting content. |
 | Deck | User-owned collection of cards; the existing unit of access control. Ungrouped is a library view, not a shared system-owned deck or Topic. |
-| Starter Deck | Operator-reviewed original offered for copying. A copy has new identities, belongs to the learner, and includes content but no other learner's reviews/progress. Subsequent template changes do not update copies. |
 | Basic Card | Nonempty text prompt and answer. The answer is deliberately revealed before rating. |
 | Cloze Card | Text with one or more valid, nonempty selected blanks. All blanks hide/reveal together, with one card identity, rating, and schedule. No separately scheduled blanks. |
 | New Card | A card without a saved Review by that learner. Its creation date is irrelevant. |
@@ -100,7 +99,7 @@ The shared domain glossary remains authoritative; do not create a competing fron
 | Practice Repeat | Optional ungraded replay after forgotten cards; not a Review and never a scheduling/statistics event. |
 | Study Streak | Consecutive local calendar dates with at least one saved Review. It is not a consecutive-correct-answer count. |
 
-Personal starter copies avoid introducing shared-library membership or collaborative editing into V1. Existing backend Deck Access protections remain in force; the frontend must not weaken them.
+The first study journey uses the learner’s own Deck. A separate test checks private Deck access and progress isolation with two synthetic learners and a Viewer grant set up as test data. V1 uses the existing backend Deck Access rules.
 
 Archive/restore preserves history. An archived deck hides its cards from study without erasing each card's independent archive status. Restoring a deck must not accidentally restore a card previously archived individually. Archived material is excluded from current due counts and future workload; its actual past Reviews remain in historical activity.
 
@@ -119,7 +118,7 @@ Next.js owns routing and layouts and provides the narrow same-origin forwarding 
 | Module | Interface and responsibility |
 | --- | --- |
 | Account access | Sign-in/out, session restoration, invited onboarding, reset/change password, and saved timezone. Reuse existing Better Auth identity; no second auth provider or browser-stored bearer token scheme. |
-| Library | Work with owned Topics, decks, cards, starter copies, and archive state. Authorization and transactional copy/removal rules stay in the backend. |
+| Library | Work with owned Topics, Decks, Cards, and archive state. The backend enforces access and deletion rules. |
 | Study | Obtain eligible work and save a graded Review safely. Backend owns eligibility, SM-2, daily allowance, idempotency, and concurrency. Frontend owns transient prompt/reveal/saving/completion/practice interaction. |
 | Progress | Return authorized, bounded aggregates for counts, local-day activity/streaks, and scheduled workload. The frontend presents them rather than downloading all history and reinventing the calculations. |
 | Browser delivery | Forward narrowly allowed application/auth requests to one configured backend. It is not another business backend, generic proxy, or alternate identity system. |
@@ -171,7 +170,7 @@ New/unreviewed counts were not selected as a required dashboard metric. Study-qu
 
 - Main destinations: Study, Library, Progress; account settings through a profile entry.
 - Phone bottom navigation and equivalent desktop sidebar; a focused reviewer with an obvious exit.
-- Topics, decks, starter selection, and archive live within Library.
+- Topics, Decks, and Archive live within Library.
 - Full-page phone editing rather than nested, cramped dialogs.
 - Light-first neutral/pastel surfaces, restrained editorial influence, readable typography, generous spacing, and clear action hierarchy.
 - Pastel backgrounds must not produce low-contrast text or ambiguous state indicators. Do not communicate correctness or availability through color alone.
@@ -279,17 +278,16 @@ Treat these as implementation prerequisites. Glossary terms and advertised auth 
 | Combined app/API deployment vs independent releases | Independent releases required; retain one browser-facing origin through narrow forwarding. |
 | Cloudflare static frontend/proxy vs Vercel for Next.js | Cloudflare was investigated before the Next.js choice. Vercel Hobby is preferred for eligible personal V1; Cloudflare would require separate runtime/compatibility evaluation, not an assumed drop-in. |
 | Entire UI kit vs selective shadcn/ui | Selective maintained source components and a small Tailwind theme chosen. |
-| Shared starter originals vs personal copies | Independent editable copies chosen; no content synchronization in V1. |
 | Exact Anki behavior vs familiar interaction | Keep SM-2 and explicit V1 rules; defer imports, FSRS, and graded short-interval relearning. |
 | Manual recovery vs self-service email | Self-service email required; Gmail HTTPS sender remains subject to live proof. |
-| Permanent library deletion vs archive | Archive/restore chosen; explicit account/data-removal process remains separate. |
+| Permanent library deletion and Archive | Archive preserves study history. [Frontend #13](https://github.com/Pilks-pixel/top_vino_client/issues/13) tracks editing and deletion. The proposal is to allow permanent deletion of unstudied material and use Archive for studied material. The deletion rule needs confirmation. Account/data removal has its own process. |
 
 ## Testing Decisions
 
 Test behavior through module interfaces and real integration seams, not internal hook calls or mocked implementation structure.
 
 - Preserve the backend's existing authentication, Deck Access, sandbox-boundary, logging, deployment, and schema-validation tests.
-- Add focused database-backed tests for Topics, starter copying, archive filtering, cloze validation, new-card allowance, SM-2 persistence, idempotency, concurrency, and aggregation.
+- Add focused database-backed tests for Topics, private Deck access and progress isolation, archive filtering, cloze validation, new-card allowance, SM-2 persistence, idempotency, concurrency, and aggregation.
 - Reuse existing backend test factories and isolated database practices. Never test against retained learner data.
 - Give the reviewer deterministic tests covering prompt/reveal/save/retry/complete/practice transitions and double-click/network-acknowledgement failures.
 - Browser tests cover invite/login/reset, library editing, study, archive/restore, progress, deep-link reload, and expired sessions.
@@ -310,7 +308,7 @@ Test behavior through module interfaces and real integration seams, not internal
 - Images/maps, audio, uploads, rich-text authoring, and separately scheduled cloze blanks.
 - Offline mode, native apps, background synchronization, or cross-device transient-session continuation.
 - Nested/multi-membership Topics, a fixed curriculum hierarchy, broad subject-platform features.
-- Collaborative editing, public discovery, automatic updates to starter copies, public registration, social login.
+- Deck access-request screens, collaborative editing, public discovery, public registration, and social login.
 - Billing, subscriptions, advertisements, marketing/SEO pages, and compulsory dark mode.
 - A complete WSET course library, official affiliation, or promised examination outcomes.
 
@@ -320,7 +318,7 @@ Test behavior through module interfaces and real integration seams, not internal
 
 The [ticket drafts](./frontend-v1-tickets.md) sequence narrow, demoable end-to-end slices. Feasibility probes use isolated synthetic data; normal development can continue on independent slices, but no real-user launch precedes successful hosting/auth/email/backup proofs.
 
-The owner supplies and reviews a small original starter set. The beta includes a plain-language notice about personal data, availability, recovery limitations, and account-removal contact. Reassess provider eligibility before commercial use.
+The beta includes a plain-language notice about personal data, availability, recovery limitations, and account-removal contact. Reassess provider eligibility before commercial use.
 
 Native issue numbers and cross-repository dependencies are a later publication step. This local draft creates none.
 

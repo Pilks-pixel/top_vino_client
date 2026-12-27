@@ -84,3 +84,44 @@ input {
 .sign-in-form input {
   width: 100%;
 }
+
+.library-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.library-list li {
+  border: 1px solid #bbb;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.library-list a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.library-list p {
+  white-space: pre-wrap;
+}
+
+.library-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.library-form textarea {
+  box-sizing: border-box;
+  min-height: 5rem;
+  font: inherit;
+  padding: 0.375rem 0.75rem;
+  resize: vertical;
+}
+
+.library-form p {
+  margin: 0;
+}

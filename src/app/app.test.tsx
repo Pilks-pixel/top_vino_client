@@ -16,6 +16,7 @@ const profile = {
     subscriptionType: "FREE",
   },
 };
+const emptyDeckList = { success: true, data: [] };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -27,7 +28,9 @@ beforeEach(() => {
   client.setConfig({ baseUrl: "http://localhost/api" });
   vi.stubGlobal(
     "fetch",
-    vi.fn(async () => json(profile)),
+    vi.fn(async (request: Request) =>
+      request.url.endsWith("/deck") ? json(emptyDeckList) : json(profile),
+    ),
   );
 });
 
@@ -37,6 +40,33 @@ afterEach(() => {
 });
 
 describe("app shell", () => {
+  it("keeps the deck name when saving a private Deck fails", async () => {
+    const fetch = vi.fn(async (request: Request) => {
+      if (request.url.endsWith("/user/me")) return json(profile);
+      expect(request.url).toBe("http://localhost/api/deck");
+      if (request.method === "GET") return json(emptyDeckList);
+      expect(await request.json()).toEqual({ name: "Rioja", isPublic: false });
+      return json({}, 500);
+    });
+    vi.stubGlobal("fetch", fetch);
+    const user = userEvent.setup();
+    render(
+      <App history={createMemoryHistory({ initialEntries: ["/library"] })} />,
+    );
+
+    await user.click(await screen.findByRole("link", { name: "Create deck" }));
+    const name = screen.getByRole("textbox", { name: "Deck name" });
+    await user.type(name, " Rioja ");
+    await user.click(screen.getByRole("button", { name: "Save deck" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save the deck",
+    );
+    expect(name).toHaveValue(" Rioja ");
+    expect(
+      fetch.mock.calls.filter(([request]) => request.method === "POST"),
+    ).toHaveLength(1);
+  });
+
   it("holds a protected deep link until the profile check resolves", async () => {
     let finishCheck!: (response: Response) => void;
     const pending = new Promise<Response>(resolve => {
@@ -64,7 +94,8 @@ describe("app shell", () => {
       vi
         .fn()
         .mockResolvedValueOnce(json({}, 503))
-        .mockResolvedValueOnce(json(profile)),
+        .mockResolvedValueOnce(json(profile))
+        .mockResolvedValueOnce(json(emptyDeckList)),
     );
     render(
       <App history={createMemoryHistory({ initialEntries: ["/library"] })} />,
@@ -97,10 +128,12 @@ describe("app shell", () => {
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(json(profile))
+      .mockResolvedValueOnce(json(emptyDeckList))
       .mockRejectedValueOnce(new TypeError("Offline"))
       .mockResolvedValueOnce(json({ success: true }))
       .mockResolvedValueOnce(json({ user: { id: nextProfile.data.id } }))
-      .mockResolvedValueOnce(json(nextProfile));
+      .mockResolvedValueOnce(json(nextProfile))
+      .mockResolvedValueOnce(json(emptyDeckList));
     vi.stubGlobal("fetch", fetch);
 
     const user = userEvent.setup();
@@ -108,6 +141,7 @@ describe("app shell", () => {
     expect(
       await screen.findByRole("heading", { name: "Library" }),
     ).toBeVisible();
+    await screen.findByText("You have no decks yet.");
     await user.click(screen.getByRole("button", { name: "Sign out" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Could not confirm sign-out",
@@ -126,12 +160,12 @@ describe("app shell", () => {
     expect(await screen.findByText(nextProfile.data.email)).toBeVisible();
     expect(screen.queryByText(profile.data.email)).toBeNull();
     expect(fetch).toHaveBeenNthCalledWith(
-      2,
+      3,
       "/api/auth/sign-out",
       expect.objectContaining({ method: "POST" }),
     );
     expect(fetch).toHaveBeenNthCalledWith(
-      4,
+      5,
       "/api/auth/sign-in/email",
       expect.objectContaining({ method: "POST" }),
     );
