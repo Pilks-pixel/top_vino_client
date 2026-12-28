@@ -21,6 +21,7 @@
     "format:check": "prettier --check .",
     "sandcastle": "npx tsx .sandcastle/main.ts",
     "build:vercel": "npm run typecheck && vite build --outDir .vercel/output/static && node scripts/build-vercel.mjs",
+    "deploy:sandbox": "CANDIDATE_BACKEND_ORIGIN=https://top-vino-sandbox.onrender.com npm run build:vercel && npx vercel deploy --prebuilt --prod --project top-vino-smoke",
     "test:smoke": "playwright test"
   },
   "dependencies": {
