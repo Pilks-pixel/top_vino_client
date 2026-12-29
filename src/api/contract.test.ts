@@ -12,7 +12,10 @@ import { ZodError } from "zod";
 import { createAppQueryClient } from "../app/query-client";
 import { ApiError } from "./api-error";
 import { getRequestorProfile } from "./generated";
-import { getRequestorProfileOptions } from "./generated/@tanstack/react-query.gen";
+import {
+  getRequestorProfileOptions,
+  listStudyQueueOptions,
+} from "./generated/@tanstack/react-query.gen";
 import { client } from "./generated/client.gen";
 
 const jsonResponse = (body: unknown, status = 200) =>
@@ -61,6 +64,36 @@ describe("API contract boundary", () => {
     const { data } = await getRequestorProfile({ throwOnError: true });
 
     expect(data).toEqual(validProfile);
+  });
+
+  it("rejects a malformed study queue success before caching its data", async () => {
+    const fetch = vi.fn(async (_request: Request) =>
+      jsonResponse({
+        success: true,
+        data: { cards: [], nextCursor: 42, hasStudyMaterial: true },
+      }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    const queryClient = createAppQueryClient();
+    const options = listStudyQueueOptions({ query: { timeZone: "UTC" } });
+
+    try {
+      await expect(queryClient.fetchQuery(options)).rejects.toMatchObject({
+        kind: "contract",
+        status: 200,
+        cause: expect.any(ZodError),
+      });
+      expect(queryClient.getQueryState(options.queryKey)?.error).toBeInstanceOf(
+        ApiError,
+      );
+      expect(queryClient.getQueryData(options.queryKey)).toBeUndefined();
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(fetch.mock.calls[0]?.[0].url).toBe(
+        "http://localhost/api/review/queue?timeZone=UTC",
+      );
+    } finally {
+      queryClient.clear();
+    }
   });
 
   const envelope = {
