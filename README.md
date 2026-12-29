@@ -74,7 +74,11 @@ The generated client calls the API under `/api`. Vite forwards these requests du
 ## Synthetic learner session
 
 The app checks the backend profile before showing Library or Study. Library is
-the default signed-in route and Study is at `/study`.
+the first destination for learners without study material. Returning learners
+with active Basic Cards open Study at `/study`. Signed-in deep links keep
+their destination. From a Deck's details, **Study now** opens that Deck's
+queue using the browser's current timezone. The reviewer displays one prompt
+and fetches the next batch in the background without showing a page control.
 
 To package the static SPA for a Vercel Hobby candidate, set
 `CANDIDATE_BACKEND_ORIGIN` to the isolated HTTPS backend origin and run
@@ -87,8 +91,9 @@ with `Cache-Control: private, no-store`. The Vercel output keeps the upstream
 origin in routing metadata and bypasses external rewrite caching for `/api`.
 
 Install the browser with `npx playwright install chromium --only-shell`, then
-run `npm run test:smoke` for the local browser test with a synthetic API fixture.
-To run the same journey against an isolated hosted candidate, set
+run `npm run test:smoke` for local browser coverage with a synthetic API
+fixture, including creating a Deck and Basic Card and starting study.
+To run the session smoke test against an isolated hosted candidate, set
 `SMOKE_APP_URL`, `SMOKE_EMAIL`, `SMOKE_PASSWORD`, `SMOKE_SECOND_EMAIL`, and
 `SMOKE_SECOND_PASSWORD` in the test process environment. The hosted run also
 checks the session cookie attributes, lifetime on issuance, and profile

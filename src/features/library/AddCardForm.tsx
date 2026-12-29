@@ -5,6 +5,7 @@ import {
   createCardMutation,
   listCardsQueryKey,
 } from "../../api/generated/@tanstack/react-query.gen";
+import { studyQueueOptions } from "../study/study-query";
 import { saveError } from "./save-error";
 
 export function AddCardForm({
@@ -38,6 +39,9 @@ export function AddCardForm({
         onSuccess: () => {
           void queryClient.invalidateQueries({
             queryKey: listCardsQueryKey({ path: { deckId } }),
+          });
+          void queryClient.invalidateQueries({
+            queryKey: studyQueueOptions().queryKey,
           });
           onClose();
         },

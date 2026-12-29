@@ -25,7 +25,11 @@ export function LibraryScreen() {
         <ul className="library-list" aria-label="Decks">
           {decks.map(deck => (
             <li key={deck.id}>
-              <Link to="/library/decks/$deckId" params={{ deckId: deck.id }}>
+              <Link
+                to="/library/decks/$deckId"
+                params={{ deckId: deck.id }}
+                preload="intent"
+              >
                 {deck.name}
               </Link>
             </li>

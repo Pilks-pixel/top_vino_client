@@ -2,8 +2,8 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateCardData, CreateCardErrors, CreateCardResponses, CreateDeckData, CreateDeckErrors, CreateDeckResponses, DeleteCardData, DeleteCardErrors, DeleteCardResponses, DeleteDeckData, DeleteDeckErrors, DeleteDeckResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, GetApiReferenceData, GetApiReferenceErrors, GetApiReferenceResponses, GetCardData, GetCardErrors, GetCardProgressData, GetCardProgressErrors, GetCardProgressResponses, GetCardResponses, GetDeckData, GetDeckErrors, GetDeckResponses, GetHealthData, GetHealthResponses, GetOpenApiDocumentData, GetOpenApiDocumentErrors, GetOpenApiDocumentResponses, GetReadinessData, GetReadinessErrors, GetReadinessResponses, GetRequestorProfileData, GetRequestorProfileErrors, GetRequestorProfileResponses, GetRobotsGuidanceData, GetRobotsGuidanceErrors, GetRobotsGuidanceResponses, GetRootData, GetRootResponses, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, ListCardsData, ListCardsErrors, ListCardsResponses, ListDecksData, ListDecksErrors, ListDecksResponses, ListDueCardsData, ListDueCardsErrors, ListDueCardsResponses, SubmitReviewData, SubmitReviewErrors, SubmitReviewResponses, UpdateCardData, UpdateCardErrors, UpdateCardResponses, UpdateDeckData, UpdateDeckErrors, UpdateDeckResponses, UpdateUserProfileData, UpdateUserProfileErrors, UpdateUserProfileResponses } from './types.gen';
-import { zCreateCardResponse, zCreateDeckResponse, zDeleteCardResponse, zDeleteDeckResponse, zDeleteUserResponse, zGetApiReferenceResponse, zGetCardProgressResponse, zGetCardResponse, zGetDeckResponse, zGetHealthResponse, zGetOpenApiDocumentResponse, zGetReadinessResponse, zGetRequestorProfileResponse, zGetRobotsGuidanceResponse, zGetRootResponse, zGetUserProfileResponse, zListCardsResponse, zListDecksResponse, zListDueCardsResponse, zSubmitReviewResponse, zUpdateCardResponse, zUpdateDeckResponse, zUpdateUserProfileResponse } from './zod.gen';
+import type { CreateCardData, CreateCardErrors, CreateCardResponses, CreateDeckData, CreateDeckErrors, CreateDeckResponses, DeleteCardData, DeleteCardErrors, DeleteCardResponses, DeleteDeckData, DeleteDeckErrors, DeleteDeckResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, GetApiReferenceData, GetApiReferenceErrors, GetApiReferenceResponses, GetCardData, GetCardErrors, GetCardProgressData, GetCardProgressErrors, GetCardProgressResponses, GetCardResponses, GetDeckData, GetDeckErrors, GetDeckResponses, GetHealthData, GetHealthResponses, GetOpenApiDocumentData, GetOpenApiDocumentErrors, GetOpenApiDocumentResponses, GetReadinessData, GetReadinessErrors, GetReadinessResponses, GetRequestorProfileData, GetRequestorProfileErrors, GetRequestorProfileResponses, GetRobotsGuidanceData, GetRobotsGuidanceErrors, GetRobotsGuidanceResponses, GetRootData, GetRootResponses, GetUserProfileData, GetUserProfileErrors, GetUserProfileResponses, ListCardsData, ListCardsErrors, ListCardsResponses, ListDecksData, ListDecksErrors, ListDecksResponses, ListDueCardsData, ListDueCardsErrors, ListDueCardsResponses, ListStudyQueueData, ListStudyQueueErrors, ListStudyQueueResponses, SubmitReviewData, SubmitReviewErrors, SubmitReviewResponses, UpdateCardData, UpdateCardErrors, UpdateCardResponses, UpdateDeckData, UpdateDeckErrors, UpdateDeckResponses, UpdateUserProfileData, UpdateUserProfileErrors, UpdateUserProfileResponses } from './types.gen';
+import { zCreateCardResponse, zCreateDeckResponse, zDeleteCardResponse, zDeleteDeckResponse, zDeleteUserResponse, zGetApiReferenceResponse, zGetCardProgressResponse, zGetCardResponse, zGetDeckResponse, zGetHealthResponse, zGetOpenApiDocumentResponse, zGetReadinessResponse, zGetRequestorProfileResponse, zGetRobotsGuidanceResponse, zGetRootResponse, zGetUserProfileResponse, zListCardsResponse, zListDecksResponse, zListDueCardsResponse, zListStudyQueueResponse, zSubmitReviewResponse, zUpdateCardResponse, zUpdateDeckResponse, zUpdateUserProfileResponse } from './zod.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -318,6 +318,20 @@ export const listDueCards = <ThrowOnError extends boolean = true>(options?: Opti
             type: 'apiKey'
         }],
     url: '/review/due',
+    ...options
+});
+
+/**
+ * Get a page of eligible Basic Card prompts
+ */
+export const listStudyQueue = <ThrowOnError extends boolean = true>(options: Options<ListStudyQueueData, ThrowOnError>): RequestResult<ListStudyQueueResponses, ListStudyQueueErrors, ThrowOnError> => (options.client ?? client).get<ListStudyQueueResponses, ListStudyQueueErrors, ThrowOnError>({
+    responseValidator: async (data) => await zListStudyQueueResponse.parseAsync(data),
+    security: [{
+            in: 'cookie',
+            name: 'better-auth.session_token',
+            type: 'apiKey'
+        }],
+    url: '/review/queue',
     ...options
 });
 

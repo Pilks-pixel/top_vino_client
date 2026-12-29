@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+test.use({ timezoneId: "Europe/Rome" });
+
 const hosted = Boolean(process.env.SMOKE_APP_URL);
 const learners = hosted
   ? [
@@ -138,7 +140,7 @@ test("signs in, restores the session on reload and deep links, and signs out bef
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });
 
-test("creates a private Deck and retries a failed Basic Card save", async ({
+test("creates a private Deck, retries saving a Basic Card, and starts studying it", async ({
   page,
 }) => {
   test.skip(hosted, "Uses a controlled backend to exercise save failures.");
@@ -158,8 +160,8 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
     url => url.pathname.startsWith("/api/"),
     async route => {
       const request = route.request();
-      const path = new URL(request.url()).pathname;
-      if (!path.startsWith("/api/deck")) {
+      const { pathname: path, searchParams } = new URL(request.url());
+      if (!path.startsWith("/api/deck") && path !== "/api/review/queue") {
         return fulfillLocalSessionRequest(route);
       }
 
@@ -167,6 +169,23 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
       const method = request.method();
       const fulfillSuccess = (data, status = 200) =>
         route.fulfill({ status, json: { success: true, data } });
+      if (path === "/api/review/queue") {
+        expect(method).toBe("GET");
+        expect(searchParams.get("deckId")).toBe(deckId);
+        expect(searchParams.get("timeZone")).toBe("Europe/Rome");
+        return fulfillSuccess({
+          cards: [
+            {
+              id: card.id,
+              deckId,
+              deckName: deck.name,
+              question: card.question,
+            },
+          ],
+          nextCursor: null,
+          hasStudyMaterial: true,
+        });
+      }
       if (path === "/api/deck") {
         if (method === "GET") return fulfillSuccess(deck ? [deck] : []);
         expect(method).toBe("POST");
@@ -271,5 +290,12 @@ test("creates a private Deck and retries a failed Basic Card save", async ({
   await page.reload();
   await page.getByRole("link", { name }).click();
   await expect(page.getByRole("heading", { name: question })).toBeVisible();
+  await page.getByRole("link", { name: "Study now" }).press("Enter");
+  await expect(page).toHaveURL(`/study/${deckId}`);
+  await expect(page.getByRole("heading", { name: "Study" })).toBeFocused();
+  await expect(
+    page.getByRole("article", { name: "Basic Card prompt" }),
+  ).toContainText(question);
+  await expect(page.getByText(correctAnswer, { exact: true })).toHaveCount(0);
   expect(cardSaveAttempts).toBe(2);
 });

@@ -12,7 +12,7 @@
         "operationId": "getApiReference",
         "summary": "Browse live product routes and authentication capabilities",
         "tags": [
-          "System"
+          "Pages"
         ],
         "responses": {
           "200": {
@@ -43,7 +43,7 @@
         "operationId": "getRobotsGuidance",
         "summary": "Discourage indexing of the sandbox",
         "tags": [
-          "System"
+          "Pages"
         ],
         "responses": {
           "200": {
@@ -74,7 +74,7 @@
         "operationId": "getRoot",
         "summary": "Identify the API sandbox and link to its reference",
         "tags": [
-          "System"
+          "Pages"
         ],
         "responses": {
           "200": {
@@ -1646,6 +1646,123 @@
         ]
       }
     },
+    "/review/queue": {
+      "get": {
+        "operationId": "listStudyQueue",
+        "summary": "Get a page of eligible Basic Card prompts",
+        "tags": [
+          "Study"
+        ],
+        "responses": {
+          "200": {
+            "description": "Study queue page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyQueueResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Deck access or ownership does not allow this action",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/StudyQueueQuery/properties/timeZone"
+            }
+          },
+          {
+            "name": "deckId",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/StudyQueueQuery/properties/deckId"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/StudyQueueQuery/properties/limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/StudyQueueQuery/properties/cursor"
+            }
+          }
+        ]
+      }
+    },
     "/review/progress/{cardId}": {
       "get": {
         "operationId": "getCardProgress",
@@ -2744,6 +2861,79 @@
         ],
         "additionalProperties": false
       },
+      "StudyQueueResponse": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "id": "StudyQueueResponse",
+        "type": "object",
+        "properties": {
+          "success": {
+            "description": "Always true for success responses",
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "cards": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                    },
+                    "deckId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                    },
+                    "deckName": {
+                      "type": "string"
+                    },
+                    "question": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "deckId",
+                    "deckName",
+                    "question"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextCursor": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "hasStudyMaterial": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "cards",
+              "nextCursor",
+              "hasStudyMaterial"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "success",
+          "data"
+        ],
+        "additionalProperties": false
+      },
       "ProgressResponse": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "id": "ProgressResponse",
@@ -2960,6 +3150,37 @@
           "info",
           "paths",
           "components"
+        ],
+        "additionalProperties": false
+      },
+      "StudyQueueQuery": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "id": "StudyQueueQuery",
+        "type": "object",
+        "properties": {
+          "deckId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^[A-Za-z0-9_-]+$"
+          },
+          "limit": {
+            "default": 5,
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "timeZone": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "timeZone"
         ],
         "additionalProperties": false
       },

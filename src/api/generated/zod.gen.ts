@@ -208,6 +208,20 @@ export const zDueCardsResponse = z.object({
     data: z.array(zCard)
 });
 
+export const zStudyQueueResponse = z.object({
+    success: z.literal(true),
+    data: z.object({
+        cards: z.array(z.object({
+            id: z.uuid().regex(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/),
+            deckId: z.uuid().regex(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/),
+            deckName: z.string(),
+            question: z.string()
+        })).max(50),
+        nextCursor: z.string().nullable(),
+        hasStudyMaterial: z.boolean()
+    })
+});
+
 export const zProgressResponse = z.object({
     success: z.literal(true),
     data: zProgress
@@ -263,6 +277,13 @@ export const zOpenApiDocumentResponse = z.object({
             })
         })
     })
+});
+
+export const zStudyQueueQuery = z.object({
+    deckId: z.uuid().regex(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/).optional(),
+    cursor: z.string().max(256).regex(/^[A-Za-z0-9_-]+$/).optional(),
+    limit: z.int().gte(1).lte(50).optional().default(5),
+    timeZone: z.string().max(100)
 });
 
 export const zSubmitReview = z.object({
@@ -442,6 +463,18 @@ export const zSubmitReviewResponse = zReviewSubmitResponse;
  * Due cards
  */
 export const zListDueCardsResponse = zDueCardsResponse;
+
+export const zListStudyQueueQuery = z.object({
+    timeZone: z.string().max(100),
+    deckId: z.uuid().regex(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/).optional(),
+    limit: z.int().gte(1).lte(50).optional().default(5),
+    cursor: z.string().max(256).regex(/^[A-Za-z0-9_-]+$/).optional()
+});
+
+/**
+ * Study queue page
+ */
+export const zListStudyQueueResponse = zStudyQueueResponse;
 
 export const zGetCardProgressPath = z.object({
     cardId: z.uuid().regex(/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$/)
