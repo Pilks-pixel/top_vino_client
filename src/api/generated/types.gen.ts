@@ -320,6 +320,23 @@ export type DueCardsResponse = {
     data: Array<Card>;
 };
 
+export type StudyQueueResponse = {
+    /**
+     * Always true for success responses
+     */
+    success: true;
+    data: {
+        cards: Array<{
+            id: string;
+            deckId: string;
+            deckName: string;
+            question: string;
+        }>;
+        nextCursor: string | null;
+        hasStudyMaterial: boolean;
+    };
+};
+
 export type ProgressResponse = {
     /**
      * Always true for success responses
@@ -385,6 +402,13 @@ export type OpenApiDocumentResponse = {
             };
         };
     };
+};
+
+export type StudyQueueQuery = {
+    deckId?: string;
+    cursor?: string;
+    limit?: number;
+    timeZone: string;
 };
 
 export type SubmitReview = {
@@ -1246,6 +1270,56 @@ export type ListDueCardsResponses = {
 };
 
 export type ListDueCardsResponse = ListDueCardsResponses[keyof ListDueCardsResponses];
+
+export type ListStudyQueueData = {
+    body?: never;
+    path?: never;
+    query: {
+        timeZone: string;
+        deckId?: string;
+        limit?: number;
+        cursor?: string;
+    };
+    url: '/review/queue';
+};
+
+export type ListStudyQueueErrors = {
+    /**
+     * Invalid request
+     */
+    400: ErrorResponse;
+    /**
+     * Authentication required
+     */
+    401: ErrorResponse;
+    /**
+     * Deck access or ownership does not allow this action
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type ListStudyQueueError = ListStudyQueueErrors[keyof ListStudyQueueErrors];
+
+export type ListStudyQueueResponses = {
+    /**
+     * Study queue page
+     */
+    200: StudyQueueResponse;
+};
+
+export type ListStudyQueueResponse = ListStudyQueueResponses[keyof ListStudyQueueResponses];
 
 export type GetCardProgressData = {
     body?: never;

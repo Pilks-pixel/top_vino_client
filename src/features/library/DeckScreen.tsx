@@ -1,11 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 
-import {
-  getDeckOptions,
-  listCardsOptions,
-} from "../../api/generated/@tanstack/react-query.gen";
+import { ApiError } from "../../api/api-error";
+import { listCardsOptions } from "../../api/generated/@tanstack/react-query.gen";
 import { AddCardForm } from "./AddCardForm";
+import { deckDetailsOptions } from "./deck-query";
 
 function CardList({ deckId }: { deckId: string }) {
   const cardsQuery = useQuery(listCardsOptions({ path: { deckId } }));
@@ -38,6 +37,27 @@ function CardList({ deckId }: { deckId: string }) {
   );
 }
 
+export function DeckLoadFailure({
+  error,
+  retry,
+}: {
+  error: unknown;
+  retry: () => void;
+}) {
+  const unavailable =
+    error instanceof ApiError &&
+    (error.kind === "forbidden" || error.kind === "not-found");
+  return (
+    <>
+      <Link to="/library">All decks</Link>
+      <p role="alert">
+        {unavailable ? "This deck is unavailable." : "Could not load the deck."}
+      </p>
+      {!unavailable && <button onClick={retry}>Retry loading deck</button>}
+    </>
+  );
+}
+
 export function DeckScreen({
   deckId,
   addCard,
@@ -45,7 +65,7 @@ export function DeckScreen({
   deckId: string;
   addCard: boolean;
 }) {
-  const deckQuery = useQuery(getDeckOptions({ path: { id: deckId } }));
+  const deckQuery = useQuery(deckDetailsOptions(deckId));
   const deck = deckQuery.data?.data;
   const navigate = useNavigate();
 
@@ -58,22 +78,19 @@ export function DeckScreen({
     });
   }
 
+  if (deckQuery.isError) {
+    return (
+      <DeckLoadFailure
+        error={deckQuery.error}
+        retry={() => void deckQuery.refetch()}
+      />
+    );
+  }
+
   return (
     <>
       <Link to="/library">All decks</Link>
       {deckQuery.isPending && <p role="status">Loading deck…</p>}
-      {deckQuery.isError && (
-        <>
-          <p role="alert">
-            {["not-found", "forbidden"].includes(deckQuery.error.kind)
-              ? "This deck is unavailable."
-              : "Could not load the deck."}
-          </p>
-          <button onClick={() => void deckQuery.refetch()}>
-            Retry loading deck
-          </button>
-        </>
-      )}
       {deck && (
         <>
           <h1>{deck.name}</h1>
@@ -86,7 +103,16 @@ export function DeckScreen({
             />
           ) : (
             <>
-              <button onClick={() => setCardFormOpen(true)}>Add card</button>
+              <div className="deck-actions">
+                <Link
+                  className="study-action"
+                  to="/study/$deckId"
+                  params={{ deckId }}
+                >
+                  Study now
+                </Link>
+                <button onClick={() => setCardFormOpen(true)}>Add card</button>
+              </div>
               <CardList deckId={deckId} />
             </>
           )}
