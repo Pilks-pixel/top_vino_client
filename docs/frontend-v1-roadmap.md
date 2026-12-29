@@ -1,14 +1,15 @@
 # Top Vino frontend V1 roadmap
 
-Last updated: 26 December 2026
+Last updated: 29 December 2026
 
 This roadmap shows what we are building, what is finished and what to do next. For full details of each step, see the [ticket drafts](./frontend-v1-tickets.md). For the first milestone in detail, see the [first-journey spec](./frontend-v1-first-journey-spec.md).
 
 ## What to do next
 
-1. **Start issue [#3: Create a Deck and add a Basic Card](https://github.com/Pilks-pixel/top_vino_client/issues/3).** Reuse the existing backend routes.
-2. **Plan the screen-design session.** Agree the look and layout before building the final screens for #3 to #6. Backend work does not need to wait for this.
-3. **Fix the issue links on GitHub.** Three "blocked by" links in the issue text are missing on GitHub: #5 by #4, #6 by #5, and #7 by #6. Add them so the issue board shows the right order.
+1. **Start issue [#4: Open a Deck and start its study queue](https://github.com/Pilks-pixel/top_vino_client/issues/4).**
+2. **Review the screen designs.** Stitch prototypes are available; agree the look and layout before building the final screens for #4 to #6. Backend work does not need to wait for this.
+
+The GitHub dependencies are in place: #5 is blocked by #4, #6 by #5, and #7 by #6.
 
 ## The big picture
 
@@ -28,7 +29,7 @@ flowchart LR
 
 | Phase | What a learner gets | Ticket IDs | Status |
 | --- | --- | --- | --- |
-| 1. First study journey | Sign in, create a Deck and Card, study the Card, see progress | V1-02, V1-05A | In progress (3 of 8 issues done) |
+| 1. First study journey | Sign in, create a Deck and Card, study the Card, see progress | V1-02, V1-05A | In progress (4 of 8 issues done) |
 | 2. Full learning features | Edit and delete owned material, Topics, cloze cards, archive, full progress | V1-05 to V1-09, V1-11, V1-12 | Not started |
 | 3. Safety checks for real users | Invitations, password reset, backups, a separate beta setup | V1-01, V1-03, V1-04 | Not started |
 | 4. Final check and launch | A tested app for 5 to 10 invited learners | V1-13, V1-14 | Not started |
@@ -46,8 +47,8 @@ Do the issues in this order. Each one needs the one before it.
 | 1 | [#1](https://github.com/Pilks-pixel/top_vino_client/issues/1) | Set up the app and save a copy of the backend's API description | ✅ Done |
 | 2 | [#8](https://github.com/Pilks-pixel/top_vino_client/issues/8) | Turn backend errors into clear, predictable messages | ✅ Done |
 | 3 | [#2](https://github.com/Pilks-pixel/top_vino_client/issues/2) | Sign in, stay signed in after a reload, sign out | ✅ Closed on GitHub |
-| 4 | [#3](https://github.com/Pilks-pixel/top_vino_client/issues/3) | Create a private Deck and add a Basic Card | ▶️ Next |
-| 5 | [#4](https://github.com/Pilks-pixel/top_vino_client/issues/4) | Open the learner’s Deck and start its study queue | ⏳ Waiting |
+| 4 | [#3](https://github.com/Pilks-pixel/top_vino_client/issues/3) | Create a private Deck and add a Basic Card | ✅ Closed on GitHub |
+| 5 | [#4](https://github.com/Pilks-pixel/top_vino_client/issues/4) | Open the learner’s Deck and start its study queue | ▶️ Next |
 | 6 | [#5](https://github.com/Pilks-pixel/top_vino_client/issues/5) | Rate a card, save the review and show progress | ⏳ Waiting |
 | 7 | [#6](https://github.com/Pilks-pixel/top_vino_client/issues/6) | Recover safely when a save is interrupted | ⏳ Waiting |
 | 8 | [#7](https://github.com/Pilks-pixel/top_vino_client/issues/7) | Test the whole journey on the hosted app | ⏳ Waiting |
@@ -145,7 +146,7 @@ The first-journey spec replaces these points in the ticket drafts:
 
 ## Open questions
 
-- **Screen design:** When will the design session happen? We should agree the designs before building the final screens for #3 to #6.
+- **Screen design:** When will the design review happen? Stitch prototypes are available, but we should agree the designs before building the final screens for #4 to #6.
 - **Backend issues:** Should each frontend issue get its own backend issue? At the moment, the backend work is written inside the frontend issues.
 
 ## Words used
