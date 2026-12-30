@@ -117,7 +117,7 @@ components:
 
 Top Vino helps learners create private decks and build recall through short study sessions. The first journey goes from sign-in to creating a deck and a card, then revealing, rating and saving a review.
 
-This is a working guide for wireframes. The starting point is the [Library visual prototype](src/design-test.html), with dark olive surfaces, warm paper-colored text, ember accents and misty travel-poster landscapes. The tokens above reflect the current Stitch design system and remain candidates for implementation. Update this guide in the frontend repo as shared decisions are agreed, then bring the revised file into Stitch. Use the [first-journey spec](docs/frontend-v1-first-journey-spec.md) for product behavior.
+This is a working visual guide, with dark olive surfaces, warm paper-colored text, ember accents and misty travel-poster landscapes. The foundational tokens above match the [Stitch design system](https://stitch.google.com/projects/11933716933254177645) and are available as CSS variables in [`src/index.css`](src/index.css). The component examples are design references, not shared UI modules. Use the [first-journey spec](docs/frontend-v1-first-journey-spec.md) for product behavior.
 
 The Stitch project contains phone-sized Library, Deck View, Add Card, Study Prompt, Study Reveal & Rate, Sign In and Session Expired screens. These are design prototypes, not a commitment that every illustrated feature is in the first milestone.
 

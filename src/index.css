@@ -1,11 +1,69 @@
+:root {
+  color-scheme: dark;
+
+  --color-background: #1a1c18;
+  --color-surface: #2e3028;
+  --color-surface-elevated: #363930;
+  --color-divider: #3a3d35;
+  --color-outline: #75796e;
+  --color-text: #f0ece3;
+  --color-text-muted: #8a9480;
+  --color-primary: #c4825a;
+  --color-success: #7ea878;
+  --color-warning: #d4a359;
+  --color-error: #d97c71;
+
+  --font-heading: "Roboto Slab", Georgia, serif;
+  --font-reading: "PT Serif", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --type-display-lg: 600 2.75rem / 1.15 var(--font-heading);
+  --type-display: 600 2rem / 1.2 var(--font-heading);
+  --type-display-lg-mobile: var(--type-display);
+  --type-title: 600 1.5rem / 1.25 var(--font-heading);
+  --type-heading: 600 1.25rem / 1.3 var(--font-heading);
+  --type-reading-lg: 400 1.375rem / 1.45 var(--font-reading);
+  --type-reading: 400 1.125rem / 1.5 var(--font-reading);
+  --type-body: 400 1rem / 1.5 var(--font-body);
+  --type-label: 600 0.875rem / 1.4 var(--font-body);
+  --type-caption: 600 0.75rem / 1.35 var(--font-body);
+  --tracking-caption: 0.08em;
+
+  --radius-subtle: 2px;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  --motion-delay: 0ms;
+  --motion-state-change: 120ms ease-out;
+  --motion-card-reveal: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-surface-enter: 240ms cubic-bezier(0, 0, 0, 1);
+  --motion-surface-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  font: var(--type-body);
+}
+
+h1 {
+  font: var(--type-title);
+}
+
+h2 {
+  font: var(--type-heading);
+}
+
+a {
+  color: var(--color-primary);
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 

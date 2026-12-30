@@ -75,7 +75,7 @@ The generated client calls the API under `/api`. Vite forwards these requests du
 
 ## Styling
 
-Keep page defaults, shared control defaults, global keyboard focus and any agreed design tokens in [`src/index.css`](./src/index.css). Put shell and feature styles in `.module.css` files next to their owners. Share a stylesheet within a feature when multiple screens use the same styles; don't import another feature's stylesheet. This convention does not choose the final design tokens or UI kit.
+[`src/index.css`](./src/index.css) defines the CSS variables from the [Top Vino design guide](./DESIGN.md) and applies the base palette, typography, control sizing and keyboard focus. DM Sans, Roboto Slab and PT Serif are bundled locally. Keep shell and feature styles in colocated `.module.css` files and use the shared variables there instead of repeating their values. Share a stylesheet within a feature when multiple screens use it; don't import another feature's stylesheet.
 
 ## Synthetic learner session
 
