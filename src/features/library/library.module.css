@@ -1,0 +1,57 @@
+.list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.list li {
+  border: 1px solid #bbb;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.list a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.list p {
+  white-space: pre-wrap;
+}
+
+.form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form textarea {
+  box-sizing: border-box;
+  min-height: 5rem;
+  font: inherit;
+  padding: 0.375rem 0.75rem;
+  resize: vertical;
+}
+
+.form p {
+  margin: 0;
+}
+
+.deckActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.studyAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  background: #c4825a;
+  color: #1a1c18;
+  border-radius: 2px;
+  font-weight: 600;
+}

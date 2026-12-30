@@ -5,6 +5,7 @@ import { ApiError } from "../../api/api-error";
 import { listCardsOptions } from "../../api/generated/@tanstack/react-query.gen";
 import { AddCardForm } from "./AddCardForm";
 import { deckDetailsOptions } from "./deck-query";
+import styles from "./library.module.css";
 
 function CardList({ deckId }: { deckId: string }) {
   const cardsQuery = useQuery(listCardsOptions({ path: { deckId } }));
@@ -24,7 +25,7 @@ function CardList({ deckId }: { deckId: string }) {
       )}
       {cards?.length === 0 && <p>This deck has no cards yet.</p>}
       {cards && cards.length > 0 && (
-        <ul className="library-list" aria-label="Cards">
+        <ul className={styles.list} aria-label="Cards">
           {cards.map(card => (
             <li key={card.id}>
               <h3>{card.question}</h3>
@@ -103,9 +104,9 @@ export function DeckScreen({
             />
           ) : (
             <>
-              <div className="deck-actions">
+              <div className={styles.deckActions}>
                 <Link
-                  className="study-action"
+                  className={styles.studyAction}
                   to="/study/$deckId"
                   params={{ deckId }}
                 >

@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from "react";
 
 import { ApiError } from "../../api/api-error";
+import styles from "./SignInScreen.module.css";
 import { signIn } from "./session-api";
 
 export function SignInScreen({ onSignedIn }: { onSignedIn: () => void }) {
@@ -32,7 +33,7 @@ export function SignInScreen({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <>
       <h1>Sign in</h1>
-      <form className="sign-in-form" onSubmit={handleSubmit}>
+      <form className={styles.form} onSubmit={handleSubmit}>
         <label>
           Email
           <input name="email" type="email" autoComplete="username" required />

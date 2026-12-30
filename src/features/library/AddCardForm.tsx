@@ -6,6 +6,7 @@ import {
   listCardsQueryKey,
 } from "../../api/generated/@tanstack/react-query.gen";
 import { studyQueueOptions } from "../study/study-query";
+import styles from "./library.module.css";
 import { saveError } from "./save-error";
 
 export function AddCardForm({
@@ -52,7 +53,7 @@ export function AddCardForm({
   return (
     <>
       <h2>Add a Basic Card</h2>
-      <form className="library-form" onSubmit={handleSubmit} noValidate>
+      <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <label htmlFor="card-prompt">Prompt</label>
         <textarea
           id="card-prompt"

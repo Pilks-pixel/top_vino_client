@@ -8,6 +8,7 @@ import {
   listDecksQueryKey,
 } from "../../api/generated/@tanstack/react-query.gen";
 import { zCreateDeckBody } from "../../api/generated/zod.gen";
+import styles from "./library.module.css";
 import { saveError } from "./save-error";
 
 export function CreateDeckScreen() {
@@ -57,7 +58,7 @@ export function CreateDeckScreen() {
       <Link to="/library">All decks</Link>
       <h1>Create deck</h1>
       <p>Your new deck will be private.</p>
-      <form className="library-form" onSubmit={handleSubmit} noValidate>
+      <form className={styles.form} onSubmit={handleSubmit} noValidate>
         <label htmlFor="deck-name">Deck name</label>
         <input
           id="deck-name"

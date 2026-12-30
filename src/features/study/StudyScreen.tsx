@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
+import styles from "./StudyScreen.module.css";
 import { studyQueueOptions } from "./study-query";
 
 export function StudyScreen({ deckId }: { deckId?: string }) {
@@ -27,7 +28,7 @@ export function StudyScreen({ deckId }: { deckId?: string }) {
 
   return (
     <>
-      <Link className="study-back" to="/library">
+      <Link className={styles.back} to="/library">
         All decks
       </Link>
       <h1 ref={heading} tabIndex={-1}>
@@ -52,8 +53,8 @@ export function StudyScreen({ deckId }: { deckId?: string }) {
         <p>No cards are ready to study right now.</p>
       )}
       {prompt && (
-        <article className="study-card" aria-label="Basic Card prompt">
-          <div className="study-card-label">
+        <article className={styles.card} aria-label="Basic Card prompt">
+          <div className={styles.cardLabel}>
             <span>{prompt.deckName}</span>
             <span>Basic</span>
           </div>

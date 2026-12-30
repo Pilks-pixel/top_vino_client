@@ -73,6 +73,10 @@ The generated client calls the API under `/api`. Vite forwards these requests du
 - `src/api/generated/`: generated transport. Features and screens do not import it directly.
 - Shared UI belongs in a shared folder only once a second feature needs it.
 
+## Styling
+
+Keep page defaults, shared control defaults, global keyboard focus and any agreed design tokens in [`src/index.css`](./src/index.css). Put shell and feature styles in `.module.css` files next to their owners. Share a stylesheet within a feature when multiple screens use the same styles; don't import another feature's stylesheet. This convention does not choose the final design tokens or UI kit.
+
 ## Synthetic learner session
 
 The app checks the backend profile before showing Library or Study. Library is
