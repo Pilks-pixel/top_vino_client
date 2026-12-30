@@ -6,8 +6,7 @@ import {
 import { type RouterHistory, RouterProvider } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 
-import { SignInScreen } from "../features/session/SignInScreen";
-import { checkProfile, signOut } from "../features/session/session-api";
+import { SignInScreen, checkProfile, signOut } from "../features/session";
 import { createAppQueryClient } from "./query-client";
 import { createAppRouter } from "./router";
 

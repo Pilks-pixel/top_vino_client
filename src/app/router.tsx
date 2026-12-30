@@ -9,12 +9,14 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 
-import { CreateDeckScreen } from "../features/library/CreateDeckScreen";
-import { DeckLoadFailure, DeckScreen } from "../features/library/DeckScreen";
-import { deckDetailsOptions } from "../features/library/deck-query";
-import { LibraryScreen } from "../features/library/LibraryScreen";
-import { StudyScreen } from "../features/study/StudyScreen";
-import { studyQueueOptions } from "../features/study/study-query";
+import {
+  CreateDeckScreen,
+  DeckLoadFailure,
+  DeckScreen,
+  LibraryScreen,
+  deckDetailsOptions,
+} from "../features/library";
+import { StudyScreen, studyQueueOptions } from "../features/study";
 import { AppShell } from "./AppShell";
 
 export type RouterContext = {
