@@ -6,18 +6,18 @@ import {
 import { type RouterHistory, RouterProvider } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 
-import { SignInScreen } from "../features/session/SignInScreen";
-import { checkProfile, signOut } from "../features/session/session-api";
+import { SignInScreen, checkProfile, signOut } from "../features/session";
+import styles from "./AppShell.module.css";
 import { createAppQueryClient } from "./query-client";
 import { createAppRouter } from "./router";
 
 function SessionScreen({ children }: { children: ReactNode }) {
   return (
     <>
-      <header>
+      <header className={styles.header}>
         <span className="brand">Top Vino</span>
       </header>
-      <main>{children}</main>
+      <main className={styles.main}>{children}</main>
     </>
   );
 }

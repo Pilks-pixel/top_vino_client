@@ -1,0 +1,32 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+}
+
+.card {
+  padding: clamp(1rem, 5vw, 1.5rem);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-subtle);
+  overflow-wrap: anywhere;
+}
+
+.cardLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.cardLabel span:first-child {
+  color: var(--color-warning);
+}
+
+.card p {
+  margin: 1rem 0 0;
+  font: var(--type-reading-lg);
+  white-space: pre-wrap;
+}

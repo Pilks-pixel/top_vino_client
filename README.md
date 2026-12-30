@@ -68,8 +68,14 @@ The generated client calls the API under `/api`. Vite forwards these requests du
 
 - `src/app/`: the app boundary. Router, route table, `QueryClient` and providers.
 - `src/features/<feature>/`: one folder per feature, with its screens and tests together. Features call the API only through feature-owned services built on the generated query options, never from rendering components.
+  - Each feature's `index.ts` is its public entry point. Export only what outside callers use, and import the feature folder rather than individual files. Inside a feature, import files directly.
+  - Features do not import one another. Keep route registration and cross-feature orchestration in `src/app/`.
 - `src/api/generated/`: generated transport. Features and screens do not import it directly.
 - Shared UI belongs in a shared folder only once a second feature needs it.
+
+## Styling
+
+[`src/index.css`](./src/index.css) defines the CSS variables from the [Top Vino design guide](./DESIGN.md) and applies the base palette, typography, control sizing and keyboard focus. DM Sans, Roboto Slab and PT Serif are bundled locally. Keep shell and feature styles in colocated `.module.css` files and use the shared variables there instead of repeating their values. Share a stylesheet within a feature when multiple screens use it; don't import another feature's stylesheet.
 
 ## Synthetic learner session
 

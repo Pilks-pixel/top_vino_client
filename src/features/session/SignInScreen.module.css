@@ -1,0 +1,14 @@
+.form,
+.form label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form {
+  max-width: 24rem;
+  gap: 1rem;
+}
+
+.form input {
+  width: 100%;
+}

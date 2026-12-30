@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { listDecksOptions } from "../../api/generated/@tanstack/react-query.gen";
+import styles from "./library.module.css";
 
 export function LibraryScreen() {
   const decksQuery = useQuery(listDecksOptions());
@@ -22,7 +23,7 @@ export function LibraryScreen() {
       )}
       {decks?.length === 0 && <p>You have no decks yet.</p>}
       {decks && decks.length > 0 && (
-        <ul className="library-list" aria-label="Decks">
+        <ul className={styles.list} aria-label="Decks">
           {decks.map(deck => (
             <li key={deck.id}>
               <Link
